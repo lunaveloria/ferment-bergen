@@ -209,3 +209,5 @@ a { color: var(--accent); }
 .quick-guide a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
 .quick-guide a:hover { color: var(--accent); text-decoration-color: currentColor; }
 [data-page="make"] [id] { scroll-margin-top: 80px; }
+.figure-left { margin-left: 0; margin-right: auto; text-align: left; }
+.figure-left img { margin-left: 0; }
