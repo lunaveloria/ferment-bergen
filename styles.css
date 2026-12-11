@@ -84,8 +84,10 @@ a { color: var(--accent); }
 .r-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 6px 0; border-bottom: 1px dashed var(--line); }
 .r-row span:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .r-row small { display: block; color: var(--muted); font-size: .8rem; }
-.r-total { border-bottom: 0; border-top: 2px solid var(--text, #2b2620); margin-top: 4px; padding-top: 10px; font-weight: 700; font-size: 1.15rem; }
-.r-sub { font-weight: 600; }
+.r-main { border: 0; margin: 10px -18px 0; padding: 14px 18px; background: var(--accent-soft); font-weight: 700; font-size: 1.3rem; color: var(--accent); }
+.r-pant { margin-top: 8px; font-size: .875rem; color: var(--muted); }
+.r-pant .r-row { padding: 4px 0; }
+.r-withpant { border-bottom: 0; }
 .r-tip { margin: 10px 0 0; padding: 8px 12px; background: var(--accent-soft); border-radius: 8px; font-size: .875rem; }
 
 /* Forms */

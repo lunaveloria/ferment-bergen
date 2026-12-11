@@ -101,10 +101,12 @@
       const fee = form.delivery.value === "delivery" ? CFG.DELIVERY_FEE : 0;
       const pant = count * CFG.DEPOSIT;
       if (fee) rows.push(row("Levering i Bergen", "", fee));
-      rows.push(`<div class="r-row r-sub"><span>Totalt uten pant</span><span>${kr(total + fee)}</span></div>`);
-      rows.push(row("Pant", `${count} × ${CFG.DEPOSIT} kr (dette får du tilbake)`, pant));
+      rows.push(`<div class="r-row r-main"><span>Totalt uten pant</span><span>${kr(total + fee)}</span></div>`);
       totalEl.innerHTML = rows.join("") +
-        `<div class="r-row r-total"><span>Totalt med pant</span><span>${kr(total + pant + fee)}</span></div>` +
+        `<div class="r-pant">` +
+        `<div class="r-row"><span>+ Pant<small>${count} × ${CFG.DEPOSIT} kr (dette får du tilbake)</small></span><span>${kr(pant)}</span></div>` +
+        `<div class="r-row r-withpant"><span>Totalt med pant</span><span>${kr(total + pant + fee)}</span></div>` +
+        `</div>` +
         (bulk ? "" : `<p class="r-tip">💡 Bestill ${CFG.BULK_MIN - count} glass til, så blir prisen betydelig lavere per glass.</p>`);
     }
     form.addEventListener("click", (e) => {
