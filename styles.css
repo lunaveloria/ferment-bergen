@@ -194,5 +194,5 @@ a { color: var(--accent); }
 .price-rule li { margin: 2px 0; }
 .starter-gear { max-width: 460px; margin: 20px 0 12px; }
 .starter-ps { max-width: 460px; box-sizing: border-box; margin: 0 0 24px; }
-.raw-gear { max-width: 690px; grid-template-columns: repeat(3, 1fr); margin: 20px 0 12px; }
-@media (max-width: 720px) { .raw-gear { grid-template-columns: repeat(2, 1fr); } }
+.raw-gear { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 12px; }
+.raw-gear .gear-item { flex: 0 0 calc((min(460px, 100%) - 10px) / 2); grid-column: auto !important; }
