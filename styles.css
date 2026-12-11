@@ -174,7 +174,6 @@ a { color: var(--accent); }
 .photo img { width: 100%; height: 340px; object-fit: cover; object-position: center 38%; border-radius: var(--radius); display: block; }
 .photo figcaption { font-size: .75rem; color: var(--muted); margin-top: 6px; }
 .photo figcaption a { color: inherit; }
-.banner { position: relative; margin: 0 0 32px; }
-.banner img { width: 100%; height: 300px; object-fit: cover; object-position: center 72%; border-radius: var(--radius); display: block; }
-.banner figcaption { position: absolute; right: 10px; bottom: 8px; font-size: .7rem; color: #fff; background: rgba(0,0,0,.35); padding: 2px 8px; border-radius: 999px; }
-@media (max-width: 720px) { .banner img { height: 200px; } }
+.hero-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.hero-img { width: 150px; height: 150px; object-fit: cover; object-position: 30% 60%; border-radius: 50%; border: 4px solid #fff; box-shadow: 0 4px 16px rgba(0,0,0,.08); flex: none; margin-bottom: 20px; }
+@media (max-width: 720px) { .hero-img { width: 88px; height: 88px; } }
