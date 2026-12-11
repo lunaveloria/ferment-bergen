@@ -169,3 +169,4 @@ a { color: var(--accent); }
 .quote-card p { margin: 0 0 8px; }
 .quote-card p:last-child { margin-bottom: 0; }
 .quote-label { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); }
+.quote-center { max-width: 640px; margin: 40px auto 0; }
