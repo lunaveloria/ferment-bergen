@@ -165,3 +165,7 @@ a { color: var(--accent); }
 .gear-link { display: block; }
 .gear-link img { display: block; transition: opacity .15s; }
 .gear-link:hover img, .gear-link:focus-visible img { opacity: .8; }
+.quote-card { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 14px 18px; margin: 16px 0; }
+.quote-card p { margin: 0 0 8px; }
+.quote-card p:last-child { margin-bottom: 0; }
+.quote-label { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); }
