@@ -197,3 +197,4 @@ a { color: var(--accent); }
 .raw-gear { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 12px; }
 .raw-gear .gear-item { flex: 0 0 calc((min(460px, 100%) - 10px) / 2); grid-column: auto !important; }
 .machine-photo { max-width: 460px; }
+.clean-note { max-width: 460px; box-sizing: border-box; }
