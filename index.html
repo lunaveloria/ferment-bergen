@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ferment Bergen · 36-timers jerseyyoghurt med L. reuteri</title>
-  <meta name="description" content="36-timers jerseyyoghurt med L. reuteri, laget i små porsjoner i Bergen. Les hva det er, se forskningen, og lær å lage din egen.">
+  <title>Ferment Bergen · 36-timers yoghurt med L. reuteri</title>
+  <meta name="description" content="36-timers yoghurt med L. reuteri, laget i små porsjoner i Bergen. Les hva det er, se forskningen, og lær å lage din egen.">
   <!-- Bump ?v= when styles.css or the .js files change, so browsers fetch the new version -->
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
   <header class="site-header">
@@ -29,7 +29,7 @@
       <div class="species-hero">
         <div class="wrap">
           <p class="eyebrow">Limosilactobacillus reuteri</p>
-          <h1>36-timers jerseyyoghurt</h1>
+          <h1>36-timers yoghurt</h1>
           <p class="hero-tagline">Tykk, frisk og laget i små porsjoner i Bergen.</p>
           <nav class="page-tabs" aria-label="L. reuteri-sider">
             <a href="#reuteri/yoghurt" data-page-tab="yoghurt">Yoghurten og bestilling</a>
@@ -82,7 +82,7 @@
 
         <section id="order" class="section">
           <h2>Bestill (kun Bergen)</h2>
-          <p>Jeg lager små porsjoner og leverer eller overleverer lokalt i Bergen. Yoghurten selges i glass på <strong>180 ml</strong>, med eller uten ekstra fløte. Til 4 uker med et halvt glass om dagen trenger du 14 glass. Send en bestilling, så bekrefter jeg på telefon eller e-post. <strong>Du betaler ikke noe på denne nettsiden.</strong></p>
+          <p>Jeg lager små porsjoner og leverer eller overleverer lokalt i Bergen. Yoghurten selges i glass på <strong>180 ml</strong>, med eller uten ekstra fløte. Send en bestilling, så bekrefter jeg på telefon eller e-post. <strong>Du betaler ikke noe på denne nettsiden.</strong></p>
 
           <div class="products" id="product-list"><!-- fylles fra config.js --></div>
 
@@ -93,7 +93,7 @@
               <label class="span-2">E-post<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
 
               <label>Produkt<select name="product" required id="product-select"></select></label>
-              <label>Antall<input name="quantity" type="number" min="1" max="30" value="1" required></label>
+              <label>Antall<input name="quantity" type="number" min="1" max="99" value="1" required></label>
 
               <fieldset class="span-2 radio-row">
                 <legend>Hvordan vil du få den?</legend>
@@ -248,8 +248,8 @@
     </div>
   </footer>
 
-  <script src="config.js?v=8"></script>
-  <script src="content.js?v=8"></script>
-  <script src="app.js?v=8"></script>
+  <script src="config.js?v=9"></script>
+  <script src="content.js?v=9"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

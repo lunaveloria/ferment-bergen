@@ -13,7 +13,7 @@ window.SITE_CONFIG = {
 
   // Products shown on the order page. Edit names and prices (NOK).
   PRODUCTS: [
-    { id: "glass-180", name: "Jerseyyoghurt, 180 ml", price: 0, note: "TODO: sett pris" },
-    { id: "glass-180-flote", name: "Jerseyyoghurt med fløte, 180 ml", price: 0, note: "Kremere, med mer fløtesmak. TODO: sett pris" },
+    { id: "glass-180", name: "36-timers yoghurt, 180 ml", price: 0, note: "TODO: sett pris" },
+    { id: "glass-180-flote", name: "36-timers yoghurt med fløte, 180 ml", price: 0, note: "Kremere, med mer fløtesmak. TODO: sett pris" },
   ],
 };
