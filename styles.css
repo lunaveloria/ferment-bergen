@@ -199,3 +199,8 @@ a { color: var(--accent); }
 .machine-photo { max-width: 460px; }
 .clean-note { max-width: 460px; box-sizing: border-box; }
 .extra-info { font-size: 0.88rem; color: var(--muted); border-left: 2px solid var(--line, #e5dfd3); padding-left: 10px; margin-top: -6px; }
+.quick-guide { max-width: 460px; box-sizing: border-box; margin: 16px 0 28px; }
+.quick-guide h3 { margin: 0 0 8px; }
+.quick-guide ul { margin: 0; padding-left: 1.2em; }
+.quick-guide li { margin: 3px 0; }
+.quick-guide ul ul { margin-top: 2px; color: var(--muted); }
