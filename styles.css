@@ -205,3 +205,4 @@ a { color: var(--accent); }
 .quick-guide li { margin: 3px 0; }
 .quick-guide ul ul { margin-top: 2px; color: var(--muted); }
 .grid-2.single { grid-template-columns: 1fr; max-width: 720px; }
+.tip { max-width: 720px; background: var(--accent-soft); border-radius: 10px; padding: 10px 14px; margin: 10px 0; font-size: 0.95rem; }
