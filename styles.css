@@ -40,6 +40,7 @@ a { color: var(--accent); }
 
 /* Species hero + page tabs */
 .species-hero { background: var(--accent-soft); padding: 40px 0 0; border-bottom: 1px solid var(--line); }
+.species-hero h1 { margin-bottom: 24px; }
 .eyebrow { margin: 0; color: var(--accent); font-style: italic; }
 .lede { font-size: 1.15rem; color: var(--muted); margin: 0 0 24px; }
 .lede-sm { color: var(--muted); }
