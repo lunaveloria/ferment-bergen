@@ -21,6 +21,6 @@ window.SITE_CONFIG = {
   // Products shown on the order page.
   PRODUCTS: [
     { id: "glass-180", name: "36-timers yoghurt, 180 ml", price: 99, note: "" },
-    { id: "glass-180-flote", name: "36-timers yoghurt med fløte, 180 ml", price: 119, note: "Kremere, med mer fløtesmak." },
+    { id: "glass-180-flote", name: "36-timers yoghurt med fløte, 180 ml", price: 119, note: "Tykkere, med mer fløtesmak." },
   ],
 };
