@@ -198,3 +198,4 @@ a { color: var(--accent); }
 .raw-gear .gear-item { flex: 0 0 calc((min(460px, 100%) - 10px) / 2); grid-column: auto !important; }
 .machine-photo { max-width: 460px; }
 .clean-note { max-width: 460px; box-sizing: border-box; }
+.extra-info { font-size: 0.88rem; color: var(--muted); border-left: 2px solid var(--line, #e5dfd3); padding-left: 10px; margin-top: -6px; }
