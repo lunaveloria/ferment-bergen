@@ -190,4 +190,5 @@ a { color: var(--accent); }
 .qty-control input { width: 3.5em; text-align: center; padding: 8px 4px; }
 .qty-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: #fff; font-size: 1.2rem; line-height: 1; cursor: pointer; color: var(--accent); }
 .qty-btn:hover { border-color: var(--accent); }
-.price-rule { margin: 0 0 18px; }
+.price-rule { margin: 0 0 18px; padding-left: 1.2em; }
+.price-rule li { margin: 2px 0; }
