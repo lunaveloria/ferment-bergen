@@ -15,8 +15,8 @@ const BRAND = "Ferment Bergen";
 const POSTCODE_MIN = 5003;        // keep in sync with config.js
 const POSTCODE_MAX = 5299;
 const PRODUCTS = {                // keep ids in sync with config.js
-  "glass-180": "36-timers yoghurt",
-  "glass-180-flote": "36-timers yoghurt med fløte",
+  "glass-180": "L. reuteri yoghurt",
+  "glass-180-flote": "L. reuteri yoghurt m/fløte",
 };
 // Prices in NOK, keep in sync with config.js. PRICES apply from BULK_MIN glasses.
 const PRICES = { "glass-180": 99, "glass-180-flote": 119 };

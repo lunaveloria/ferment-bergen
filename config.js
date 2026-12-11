@@ -22,7 +22,7 @@ window.SITE_CONFIG = {
 
   // Products shown on the order page.
   PRODUCTS: [
-    { id: "glass-180", name: "36-timers yoghurt", price: 99, note: "" },
-    { id: "glass-180-flote", name: "36-timers yoghurt med fløte", price: 119, note: "Tykkere, med mer fløtesmak." },
+    { id: "glass-180", name: "L. reuteri yoghurt", price: 99, note: "" },
+    { id: "glass-180-flote", name: "L. reuteri yoghurt m/fløte", price: 119, note: "Tykkere, med mer fløtesmak." },
   ],
 };
