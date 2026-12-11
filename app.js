@@ -105,7 +105,7 @@
       rows.push(row("Pant", `${count} × ${CFG.DEPOSIT} kr (dette får du tilbake)`, pant));
       totalEl.innerHTML = rows.join("") +
         `<div class="r-row r-total"><span>Totalt med pant</span><span>${kr(total + pant + fee)}</span></div>` +
-        (bulk ? "" : `<p class="r-tip">💡 Bestill ${CFG.BULK_MIN - count} glass til, så blir prisen 99/119 kr per glass.</p>`);
+        (bulk ? "" : `<p class="r-tip">💡 Bestill ${CFG.BULK_MIN - count} glass til, så blir prisen betydelig lavere per glass.</p>`);
     }
     form.addEventListener("click", (e) => {
       const b = e.target.closest(".qty-btn");
