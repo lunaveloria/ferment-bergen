@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ferment Bergen · Hjemmelaget L. reuteri-yoghurt</title>
+  <meta name="description" content="L. reuteri-yoghurt laget i små porsjoner i Bergen. Les hva det er, se forskningen, og lær å lage din egen.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#reuteri/yoghurt">
+        <span class="brand-mark" aria-hidden="true">◐</span>
+        <span>Ferment Bergen</span>
+      </a>
+      <!-- Faner for arter: legg til en ny <a> her (og en tilhørende <section data-species>) for hver nye art -->
+      <nav class="species-tabs" aria-label="Arter">
+        <a href="#reuteri/yoghurt" data-species-tab="reuteri">L. reuteri</a>
+        <span class="species-soon" title="Flere arter kommer">Flere kommer …</span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================= L. REUTERI ======================= -->
+    <section data-species="reuteri" class="species">
+      <div class="species-hero">
+        <div class="wrap">
+          <p class="eyebrow">Limosilactobacillus reuteri</p>
+          <h1>L. reuteri-yoghurt</h1>
+          <p class="lede">Fermentert sakte i rundt 36 timer, i små porsjoner, i Bergen.</p>
+          <nav class="page-tabs" aria-label="L. reuteri-sider">
+            <a href="#reuteri/yoghurt" data-page-tab="yoghurt">Yoghurten og bestilling</a>
+            <a href="#reuteri/science" data-page-tab="science">Forskning og videoer</a>
+            <a href="#reuteri/make" data-page-tab="make">Lag din egen</a>
+          </nav>
+        </div>
+      </div>
+
+      <!-- ---------- Side 1: Yoghurt og bestilling ---------- -->
+      <article data-page="yoghurt" class="page wrap">
+        <div class="grid-2">
+          <div>
+            <h2>Hva er L. reuteri-yoghurt?</h2>
+            <p><em>L. reuteri</em> er en melkesyrebakterie som finnes naturlig i menneskets tarm, munn og morsmelk. Noen forskere har rapportert at den finnes hos færre mennesker i dag enn før.</p>
+            <p>Vanlig yoghurt fermenteres i 4 til 8 timer. Denne yoghurten fermenteres i rundt <strong>36 timer ved kroppstemperatur</strong>. Bakteriene får tid til å formere seg, og de bruker opp det meste av melkesukkeret. Resultatet er tykt, kremete og friskt, med en mild syrlighet.</p>
+            <p>De fleste spiser en skje eller to om dagen: alene, med bær eller i en smoothie.</p>
+          </div>
+          <div class="card">
+            <h3>Dette bruker jeg</h3>
+            <ul class="ingredient-list">
+              <li><strong>Meieri:</strong> <span class="todo">TODO: f.eks. økologisk helmelk + fløte, merke</span></li>
+              <li><strong>Bakterier:</strong> <span class="todo">TODO: stammer, f.eks. ATCC PTA 6475 + DSM 17938</span></li>
+              <li><strong>Fiber til bakteriene:</strong> <span class="todo">TODO: f.eks. inulin / ingen</span></li>
+              <li><strong>Ingenting annet:</strong> ikke sukker, fortykningsmidler eller konserveringsmidler. <span class="todo">TODO: bekreft</span></li>
+            </ul>
+            <p class="small muted">Oppbevares kjølig. Best innen <span class="todo">TODO</span> dager.</p>
+          </div>
+        </div>
+
+        <section id="order" class="section">
+          <h2>Bestill (kun Bergen)</h2>
+          <p>Jeg lager små porsjoner og leverer eller overleverer lokalt i Bergen. Send en bestilling, så bekrefter jeg på telefon eller e-post. <strong>Du betaler ikke noe på denne nettsiden.</strong></p>
+
+          <div class="products" id="product-list"><!-- fylles fra config.js --></div>
+
+          <form id="order-form" class="card form" novalidate>
+            <div class="form-grid">
+              <label>Navn<input name="name" required maxlength="80" autocomplete="name"></label>
+              <label>Telefon<input name="phone" required maxlength="20" inputmode="tel" autocomplete="tel"></label>
+              <label class="span-2">E-post<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+
+              <label>Produkt<select name="product" required id="product-select"></select></label>
+              <label>Antall<input name="quantity" type="number" min="1" max="10" value="1" required></label>
+
+              <fieldset class="span-2 radio-row">
+                <legend>Hvordan vil du få den?</legend>
+                <label><input type="radio" name="delivery" value="pickup" checked> Henting</label>
+                <label><input type="radio" name="delivery" value="delivery"> Levering i Bergen</label>
+              </fieldset>
+
+              <div class="span-2 delivery-fields" hidden>
+                <div class="form-grid">
+                  <label class="span-2">Gateadresse<input name="address" maxlength="120" autocomplete="street-address"></label>
+                  <label>Postnummer<input name="postcode" maxlength="4" inputmode="numeric" pattern="\d{4}" autocomplete="postal-code"></label>
+                </div>
+              </div>
+
+              <label class="span-2">Ønsket dag / tid <span class="muted">(valgfritt)</span><input name="when" maxlength="80"></label>
+              <label class="span-2">Melding <span class="muted">(valgfritt)</span><textarea name="message" rows="3" maxlength="600"></textarea></label>
+
+              <!-- Spamfelle: mennesker ser aldri dette feltet -->
+              <label class="hp" aria-hidden="true">Nettside<input name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <button type="submit" class="btn">Send bestilling</button>
+            <p class="form-status" role="status"></p>
+          </form>
+        </section>
+
+        <section id="reviews" class="section">
+          <h2>Dette sier kundene</h2>
+          <div id="review-list" class="reviews"><p class="muted">Laster omtaler …</p></div>
+
+          <details class="card review-form-wrap">
+            <summary>Har du smakt den? Skriv en omtale</summary>
+            <form id="review-form" class="form" novalidate>
+              <div class="form-grid">
+                <label>Fornavn<input name="name" required maxlength="40"></label>
+                <label>Vurdering
+                  <select name="rating" required>
+                    <option value="5">★★★★★</option>
+                    <option value="4">★★★★☆</option>
+                    <option value="3">★★★☆☆</option>
+                    <option value="2">★★☆☆☆</option>
+                    <option value="1">★☆☆☆☆</option>
+                  </select>
+                </label>
+                <label class="span-2">Omtalen din<textarea name="text" rows="4" required maxlength="800"></textarea></label>
+                <label class="span-2">E-post <span class="muted">(vises ikke, brukes bare til å sjekke at du er kunde)</span><input name="email" type="email" required maxlength="120"></label>
+                <label class="hp" aria-hidden="true">Nettside<input name="website" tabindex="-1" autocomplete="off"></label>
+              </div>
+              <button type="submit" class="btn">Send omtale</button>
+              <p class="form-status" role="status"></p>
+            </form>
+          </details>
+        </section>
+
+        <p class="disclaimer">Dette er mat, ikke medisin. Produktet er ikke ment å diagnostisere, behandle eller forebygge sykdom.</p>
+      </article>
+
+      <!-- ---------- Side 2: Forskning og videoer ---------- -->
+      <article data-page="science" class="page wrap" hidden>
+        <h2>Forskningen</h2>
+        <div class="callout">
+          <p><strong>Slik leser du dette:</strong> mange studier av L. reuteri er gjort på <strong>mus</strong>, og resultatene avhenger av <strong>hvilken stamme</strong> som er brukt (f.eks. ATCC PTA 6475 eller DSM 17938). Hver studie under viser hva slags studie det er. Følg lenkene for å lese de originale artiklene (på engelsk).</p>
+        </div>
+        <div class="filters" id="study-filters"></div>
+        <div id="study-list" class="study-list"></div>
+
+        <h2 class="section">Videoer og intervjuer</h2>
+        <div id="video-list" class="video-grid"></div>
+      </article>
+
+      <!-- ---------- Side 3: Lag din egen ---------- -->
+      <article data-page="make" class="page wrap" hidden>
+        <h2>Lag din egen L. reuteri-yoghurt</h2>
+        <p class="lede-sm">Du trenger ingen spesielle ferdigheter. Det viktigste er å holde riktig temperatur lenge, og å jobbe med rent utstyr.</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Du trenger</h3>
+            <ul>
+              <li><strong>1 liter</strong> helmelk, fløte eller halvparten av hver (originaloppskriften bruker en blanding av melk og fløte)</li>
+              <li><strong>Startkultur</strong>: rundt 10 knuste tabletter av et L. reuteri-probiotikum som oppgir stammene sine, eller 2 ss fra en tidligere porsjon</li>
+              <li><strong>2 ss prebiotisk fiber</strong> (f.eks. inulin), som er mat for bakteriene</li>
+              <li>Noe som holder <strong>ca. 37–41 °C</strong> i 36 timer: yoghurtmaskin med justerbar temperatur, sous vide-pinne eller multikoker med yoghurtfunksjon</li>
+              <li>Rene glasskrukker, visp og termometer</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Godt å vite</h3>
+            <ul>
+              <li><strong>Temperaturen er viktigst.</strong> Mange yoghurtmaskiner holder 43–45 °C, som er for varmt for L. reuteri. Sjekk din med et termometer.</li>
+              <li><strong>36 timer</strong> er vanlig fermenteringstid.</li>
+              <li>Første porsjon kan bli tynn. Den blir som regel tykkere etter 2–3 runder laget av din egen yoghurt.</li>
+              <li>Det er normalt at myse (klar væske) skiller seg ut. Rør den inn igjen eller hell den av.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="section">Steg for steg</h3>
+        <ol class="steps">
+          <li><strong>Gjør alt rent</strong> med veldig varmt vann: krukker, visp og skje.</li>
+          <li><strong>Knus tablettene</strong> til fint pulver (i morter eller med baksiden av en skje).</li>
+          <li><strong>Lag en røre:</strong> visp pulveret og fiberen med noen skjeer av melken i en bolle til det er klumpfritt.</li>
+          <li><strong>Tilsett resten av melken</strong> og visp godt. Hell over i krukken(e) og legg lokket løst på.</li>
+          <li><strong>Fermenter ved ca. 37–41 °C i 36 timer.</strong> Ikke åpne eller rør i den underveis.</li>
+          <li><strong>Sett i kjøleskapet</strong> når den er ferdig. Den blir tykkere når den blir kald.</li>
+          <li><strong>Spar 2 ss</strong> som startkultur til neste porsjon, så slipper du å kjøpe nye tabletter.</li>
+        </ol>
+
+        <div class="callout warn">
+          <h3>Sikkerhet: når du skal kaste den</h3>
+          <p>Kast porsjonen hvis du ser <strong>rosa, oransje eller lodden mugg</strong>, eller hvis den lukter råttent i stedet for behagelig syrlig. Er du usikker, kast den og start på nytt med rent utstyr.</p>
+          <p class="small">Er du alvorlig syk, har svekket immunforsvar, er gravid eller skal gi det til spedbarn, bør du snakke med legen din før du spiser hjemmefermentert mat.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Ferment Bergen · Hjemmelaget i Bergen · <a id="contact-link" href="#">Kontakt</a></p>
+      <p class="small muted">Registrert hos Mattilsynet: <span class="todo">TODO: status for registrering</span></p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

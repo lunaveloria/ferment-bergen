@@ -1,0 +1,264 @@
+(function () {
+  "use strict";
+
+  const CFG = window.SITE_CONFIG || {};
+  const CONTENT = window.SITE_CONTENT || {};
+  const DEFAULT_ROUTE = "reuteri/yoghurt";
+
+  // ---------- Small helpers ----------
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const esc = (s) =>
+    String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  // ---------- Tabs (routing via #species/page) ----------
+  function route() {
+    let [species, page] = (location.hash.slice(1) || DEFAULT_ROUTE).split("/");
+    // In-page anchors like #order or #reviews belong to the yoghurt page
+    if (["order", "reviews"].includes(species)) {
+      const anchor = species;
+      species = "reuteri"; page = "yoghurt";
+      showPage(species, page);
+      document.getElementById(anchor)?.scrollIntoView();
+      return;
+    }
+    const section = $(`[data-species="${species}"]`);
+    if (!section) { location.hash = DEFAULT_ROUTE; return; }
+    if (!$(`[data-page="${page}"]`, section)) page = "yoghurt";
+    showPage(species, page);
+    window.scrollTo(0, 0);
+  }
+
+  function showPage(species, page) {
+    $$("[data-species]").forEach((s) => (s.hidden = s.dataset.species !== species));
+    $$("[data-species-tab]").forEach((a) => a.classList.toggle("active", a.dataset.speciesTab === species));
+    const section = $(`[data-species="${species}"]`);
+    $$("[data-page]", section).forEach((p) => (p.hidden = p.dataset.page !== page));
+    $$("[data-page-tab]", section).forEach((a) => {
+      const on = a.dataset.pageTab === page;
+      a.classList.toggle("active", on);
+      if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+  }
+
+  // ---------- Backend calls (Google Apps Script) ----------
+  // text/plain avoids the browser's CORS preflight, which Apps Script can't answer.
+  async function postToBackend(payload) {
+    if (!CFG.APPS_SCRIPT_URL) throw new Error("not-configured");
+    const res = await fetch(CFG.APPS_SCRIPT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error || "unknown");
+    return data;
+  }
+
+  // ---------- Products + order form ----------
+  function renderProducts() {
+    const list = $("#product-list");
+    const select = $("#product-select");
+    const products = CFG.PRODUCTS || [];
+    list.innerHTML = products
+      .map((p) => `
+        <div class="product">
+          <strong>${esc(p.name)}</strong>
+          <div class="price">${p.price ? esc(p.price) + " kr" : "–"}</div>
+          ${p.note ? `<div class="small muted">${esc(p.note)}</div>` : ""}
+        </div>`)
+      .join("");
+    select.innerHTML = products
+      .map((p) => `<option value="${esc(p.id)}">${esc(p.name)}${p.price ? " – " + esc(p.price) + " kr" : ""}</option>`)
+      .join("");
+  }
+
+  function setupOrderForm() {
+    const form = $("#order-form");
+    const deliveryFields = $(".delivery-fields", form);
+    const status = $(".form-status", form);
+
+    form.addEventListener("change", (e) => {
+      if (e.target.name === "delivery") {
+        const isDelivery = form.delivery.value === "delivery";
+        deliveryFields.hidden = !isDelivery;
+        form.address.required = isDelivery;
+        form.postcode.required = isDelivery;
+      }
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      setStatus(status, "", "");
+      if (!form.reportValidity()) return;
+
+      const data = Object.fromEntries(new FormData(form));
+      if (data.delivery === "delivery") {
+        const pc = parseInt(data.postcode, 10);
+        if (!(pc >= CFG.POSTCODE_MIN && pc <= CFG.POSTCODE_MAX)) {
+          setStatus(status, "err", "Beklager, jeg leverer bare i Bergen. Du kan gjerne velge henting i stedet.");
+          return;
+        }
+      }
+      await submit(form, status, { type: "order", ...data },
+        "Takk! Bestillingen er sendt. Jeg tar kontakt snart for å bekrefte.");
+    });
+  }
+
+  // ---------- Reviews ----------
+  async function loadReviews() {
+    const box = $("#review-list");
+    if (!CFG.APPS_SCRIPT_URL) {
+      box.innerHTML = `<p class="muted">Omtaler vises her når nettsiden er koblet til.</p>`;
+      return;
+    }
+    try {
+      const res = await fetch(CFG.APPS_SCRIPT_URL + "?action=reviews");
+      const data = await res.json();
+      const reviews = data.reviews || [];
+      if (!reviews.length) {
+        box.innerHTML = `<p class="muted">Ingen omtaler ennå. Bli den første!</p>`;
+        return;
+      }
+      box.innerHTML = reviews
+        .map((r) => {
+          const n = Math.max(1, Math.min(5, Number(r.rating) || 5));
+          const date = r.date ? new Date(r.date).toLocaleDateString("nb-NO", { month: "long", year: "numeric" }) : "";
+          return `
+          <div class="review">
+            <div class="stars" aria-label="${n} av 5 stjerner">${"★".repeat(n)}${"☆".repeat(5 - n)}</div>
+            <blockquote>${esc(r.text)}</blockquote>
+            <div class="who">${esc(r.name)}${date ? " · " + esc(date) : ""}</div>
+          </div>`;
+        })
+        .join("");
+    } catch {
+      box.innerHTML = `<p class="muted">Klarte ikke å laste omtaler akkurat nå.</p>`;
+    }
+  }
+
+  function setupReviewForm() {
+    const form = $("#review-form");
+    const status = $(".form-status", form);
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      setStatus(status, "", "");
+      if (!form.reportValidity()) return;
+      const data = Object.fromEntries(new FormData(form));
+      await submit(form, status, { type: "review", ...data },
+        "Tusen takk! Omtalen din vises når jeg har sett gjennom den.");
+    });
+  }
+
+  // ---------- Shared submit ----------
+  async function submit(form, status, payload, okMsg) {
+    const btn = $("button[type=submit]", form);
+    btn.disabled = true;
+    setStatus(status, "", "Sender …");
+    try {
+      await postToBackend(payload);
+      form.reset();
+      // Back to the default "pick up": hide and un-require the address fields
+      $(".delivery-fields", form)?.setAttribute("hidden", "");
+      if (form.address) form.address.required = false;
+      if (form.postcode) form.postcode.required = false;
+      setStatus(status, "ok", okMsg);
+    } catch (err) {
+      const msg = err.message === "not-configured"
+        ? "Skjemaet er ikke koblet til ennå."
+        : err.message === "outside-area"
+          ? "Beklager, jeg leverer bare i Bergen."
+          : "Noe gikk galt. Prøv igjen, eller kontakt meg direkte.";
+      setStatus(status, "err", msg);
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  function setStatus(el, cls, text) {
+    el.className = "form-status" + (cls ? " " + cls : "");
+    el.textContent = text;
+  }
+
+  // ---------- Science page ----------
+  function renderStudies(speciesId) {
+    const studies = (CONTENT[speciesId] && CONTENT[speciesId].studies) || [];
+    const list = $("#study-list");
+    const filters = $("#study-filters");
+    const ALL = "Alle";
+    const types = [ALL, ...new Set(studies.map((s) => s.type))];
+    let active = ALL;
+
+    const tagClass = (t) => (/dyr/i.test(t) ? "animal" : /oversikt/i.test(t) ? "review" : "");
+
+    function draw() {
+      filters.innerHTML = types
+        .map((t) => `<button type="button" class="${t === active ? "active" : ""}" data-type="${esc(t)}">${esc(t)}</button>`)
+        .join("");
+      list.innerHTML = studies
+        .filter((s) => active === ALL || s.type === active)
+        .sort((a, b) => b.year - a.year)
+        .map((s) => {
+          const url = s.url || "https://pubmed.ncbi.nlm.nih.gov/?term=" + encodeURIComponent(s.query || s.title);
+          return `
+          <div class="study">
+            <span class="tag ${tagClass(s.type)}">${esc(s.type)}</span>${s.strain ? `<span class="tag">Stamme: ${esc(s.strain)}</span>` : ""}
+            <h3>${esc(s.title)}</h3>
+            <p class="meta">${esc(s.authors)} · <em>${esc(s.journal)}</em> · ${esc(s.year)}</p>
+            <p>${esc(s.summary)}</p>
+            <a href="${esc(url)}" target="_blank" rel="noopener">Les på PubMed →</a>
+          </div>`;
+        })
+        .join("");
+    }
+    filters.addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-type]");
+      if (b) { active = b.dataset.type; draw(); }
+    });
+    draw();
+  }
+
+  function renderVideos(speciesId) {
+    const videos = (CONTENT[speciesId] && CONTENT[speciesId].videos) || [];
+    const grid = $("#video-list");
+    if (!videos.length) {
+      grid.innerHTML = `<p class="muted">Videoer legges til snart.</p>`;
+      return;
+    }
+    // Show a thumbnail first; only load YouTube when clicked (faster page, fewer cookies).
+    grid.innerHTML = videos
+      .map((v) => `
+        <div class="video">
+          <div class="frame" data-id="${esc(v.id)}">
+            <img class="thumb" src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy">
+            <button class="play" type="button" aria-label="Spill av ${esc(v.title)}">▶</button>
+          </div>
+          <div class="info"><strong>${esc(v.title)}</strong><span class="small muted">${esc(v.speaker || "")}</span></div>
+        </div>`)
+      .join("");
+    grid.addEventListener("click", (e) => {
+      const frame = e.target.closest(".frame[data-id]");
+      if (!frame || frame.querySelector("iframe")) return;
+      frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(frame.dataset.id)}?autoplay=1"
+        allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="YouTube-video"></iframe>`;
+    });
+  }
+
+  // ---------- Footer ----------
+  function setupContact() {
+    const link = $("#contact-link");
+    if (CFG.CONTACT_EMAIL) link.href = "mailto:" + CFG.CONTACT_EMAIL;
+    else link.hidden = true;
+  }
+
+  // ---------- Start ----------
+  renderProducts();
+  setupOrderForm();
+  setupReviewForm();
+  loadReviews();
+  renderStudies("reuteri");
+  renderVideos("reuteri");
+  setupContact();
+  window.addEventListener("hashchange", route);
+  route();
+})();
