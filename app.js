@@ -97,8 +97,11 @@
       });
       const total = items.reduce((n, { p, qty }) => n + qty * (bulk ? p.price : CFG.SMALL_PRICE), 0);
       const fee = form.delivery.value === "delivery" ? CFG.DELIVERY_FEE : 0;
+      const pant = count * CFG.DEPOSIT;
+      lines.push(`Pant: ${count} × ${CFG.DEPOSIT} kr = ${pant} kr`);
       if (fee) lines.push(`Levering i Bergen: ${fee} kr`);
-      totalEl.innerHTML = lines.join("<br>") + `<br>Totalt ${count} glass${fee ? " med levering" : ""}: <strong>${total + fee} kr</strong>` +
+      totalEl.innerHTML = lines.join("<br>") + `<br>Totalt: <strong>${total + pant + fee} kr</strong>` +
+        `<br><span class="small muted">Du får ${pant} kr i pant tilbake når du leverer glassene.</span>` +
         (bulk ? "" : `<br><span class="small muted">Bestiller du ${CFG.BULK_MIN - count} glass til (av hvilken som helst type), blir prisen 99/119 kr per glass.</span>`);
     }
     form.addEventListener("input", updateTotal);

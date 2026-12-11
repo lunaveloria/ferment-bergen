@@ -79,6 +79,7 @@ a { color: var(--accent); }
 .qty-item { flex-direction: row !important; align-items: center; justify-content: space-between; gap: 12px; font-weight: 400 !important; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 12px; }
 .qty-item input { width: 5em; flex: none; }
 @media (max-width: 720px) { #qty-inputs { grid-template-columns: 1fr; } }
+.pant-note { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; }
 .order-total { margin: 0; padding: 10px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
 
 /* Forms */

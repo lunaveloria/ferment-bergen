@@ -17,6 +17,8 @@ window.SITE_CONFIG = {
   SMALL_PRICE: 299,
   // Delivery fee in Bergen (NOK). Pick-up is free.
   DELIVERY_FEE: 299,
+  // Deposit (pant) per glass in NOK, refunded when the glass is returned.
+  DEPOSIT: 49,
 
   // Products shown on the order page.
   PRODUCTS: [

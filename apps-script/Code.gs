@@ -22,7 +22,8 @@ const PRODUCTS = {                // keep ids in sync with config.js
 const PRICES = { "glass-180": 99, "glass-180-flote": 119 };
 const BULK_MIN = 7;
 const SMALL_PRICE = 299;
-const DELIVERY_FEE = 299;         // NOK, delivery in Bergen. Pick-up is free.
+const DELIVERY_FEE = 299;
+const DEPOSIT = 49;               // NOK pant per glass, refunded when returned         // NOK, delivery in Bergen. Pick-up is free.
 
 const ORDERS = "Bestillinger";
 const REVIEWS = "Omtaler";
@@ -110,7 +111,8 @@ function handleOrder_(d) {
   const bulk = qty >= BULK_MIN;
   const priced = items.map((x) => ({ ...x, each: bulk ? PRICES[x.id] : SMALL_PRICE }));
   const fee = delivery === "delivery" ? DELIVERY_FEE : 0;
-  const total = priced.reduce((n, x) => n + x.qty * x.each, 0) + fee;
+  const pant = qty * DEPOSIT;
+  const total = priced.reduce((n, x) => n + x.qty * x.each, 0) + pant + fee;
   const productText = priced.map((x) => `${x.qty} × ${PRODUCTS[x.id]}`).join("; ");
 
   const row = [new Date(), "Ny", name, phone, email, productText, qty, total,
@@ -120,6 +122,7 @@ function handleOrder_(d) {
 
   const summary =
     priced.map((x) => `${x.qty} × ${PRODUCTS[x.id]} à ${x.each} kr\n`).join("") +
+    `Pant: ${qty} × ${DEPOSIT} kr = ${pant} kr (tilbake når glassene leveres)\n` +
     (fee ? `Levering i Bergen: ${fee} kr\n` : "") +
     `Totalt: ${total} kr (betales ikke på nettsiden)\n` +
     (delivery === "delivery" ? `Levering til: ${address}, ${postcode}\n` : "Henting\n") +
