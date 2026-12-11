@@ -45,7 +45,6 @@ a { color: var(--accent); }
 .usp { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .usp li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-weight: 600; font-size: .95rem; display: flex; gap: 10px; align-items: center; }
 .usp li span { font-size: 1.2rem; }
-.usp { grid-template-columns: repeat(3, 1fr); }
 .usp li.wide { grid-column: 1 / -1; font-weight: 400; }
 @media (max-width: 720px) { .usp { grid-template-columns: 1fr; } }
 .eyebrow { margin: 0; color: var(--accent); font-style: italic; }
