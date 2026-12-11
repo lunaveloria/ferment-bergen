@@ -129,7 +129,7 @@ a { color: var(--accent); }
 .gear-item figcaption strong { display: block; }
 .gear-item figcaption span { color: var(--muted); font-size: .825rem; }
 /* Smaller version inside the "Dette bruker jeg" card on the front page */
-.gear.compact { grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+.gear.compact { grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
 .gear.compact .gear-item img { height: 130px; padding: 8px; }
 .gear.compact .gear-item figcaption { padding: 8px 10px 10px; font-size: .825rem; }
 .gear.compact .gear-item figcaption span { font-size: .75rem; display: block; line-height: 1.35; }

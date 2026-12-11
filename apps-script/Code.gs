@@ -15,8 +15,8 @@ const BRAND = "Ferment Bergen";
 const POSTCODE_MIN = 5003;        // keep in sync with config.js
 const POSTCODE_MAX = 5299;
 const PRODUCTS = {                // keep ids in sync with config.js
-  "jar-500": "Glass, 500 ml",
-  "jar-1000": "Glass, 1 liter",
+  "glass-180": "Jerseyyoghurt, 180 ml",
+  "glass-180-flote": "Jerseyyoghurt med fløte, 180 ml",
 };
 
 const ORDERS = "Bestillinger";
@@ -87,7 +87,7 @@ function handleOrder_(d) {
   const phone = clean_(d.phone, 20);
   const email = clean_(d.email, 120);
   const product = PRODUCTS[d.product] ? d.product : "";
-  const qty = Math.max(1, Math.min(10, parseInt(d.quantity, 10) || 1));
+  const qty = Math.max(1, Math.min(30, parseInt(d.quantity, 10) || 1));
   const delivery = d.delivery === "delivery" ? "delivery" : "pickup";
   const address = delivery === "delivery" ? clean_(d.address, 120) : "";
   const postcode = delivery === "delivery" ? clean_(d.postcode, 4) : "";
