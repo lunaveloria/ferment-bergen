@@ -100,7 +100,7 @@
       const total = items.reduce((n, { p, qty }) => n + qty * (bulk ? p.price : CFG.SMALL_PRICE), 0);
       const fee = form.delivery.value === "delivery" ? CFG.DELIVERY_FEE : 0;
       const pant = count * CFG.DEPOSIT;
-      rows.push(row("Pant", `${count} × ${CFG.DEPOSIT} kr, får du tilbake`, pant));
+      rows.push(row("Pant", `${count} × ${CFG.DEPOSIT} kr (dette får du tilbake)`, pant));
       if (fee) rows.push(row("Levering i Bergen", "", fee));
       totalEl.innerHTML = rows.join("") +
         `<div class="r-row r-total"><span>Totalt</span><span>${kr(total + pant + fee)}</span></div>` +
