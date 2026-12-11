@@ -85,6 +85,7 @@ a { color: var(--accent); }
 .r-row span:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .r-row small { display: block; color: var(--muted); font-size: .8rem; }
 .r-total { border-bottom: 0; border-top: 2px solid var(--text, #2b2620); margin-top: 4px; padding-top: 10px; font-weight: 700; font-size: 1.15rem; }
+.r-sub { font-weight: 600; }
 .r-tip { margin: 10px 0 0; padding: 8px 12px; background: var(--accent-soft); border-radius: 8px; font-size: .875rem; }
 
 /* Forms */
