@@ -255,3 +255,5 @@ a { color: var(--accent); }
 @media (max-width: 640px) { .visual-pair { grid-template-columns: 1fr; } .visual-pair img.cover { height: 300px; } }
 .visual-pair.single { grid-template-columns: minmax(0, 380px); }
 .tip-line { display: inline-block; max-width: 100%; box-sizing: border-box; background: var(--accent-soft); border-radius: 8px; padding: 6px 12px; margin: 14px 0 0; font-size: .9rem; }
+.zoom-link { display: block; cursor: zoom-in; }
+.zoom-link:hover img { opacity: .9; }
