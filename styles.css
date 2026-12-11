@@ -211,3 +211,39 @@ a { color: var(--accent); }
 [data-page="make"] [id] { scroll-margin-top: 80px; }
 .figure-left { margin-left: 0; margin-right: auto; text-align: left; }
 .figure-left img { margin-left: 0; }
+
+/* ---- Lag din egen: felles mønster ---- */
+[data-page="make"] { --make-w: 760px; }
+[data-page="make"] > h2, [data-page="make"] > .lede, .make-sec, [data-page="make"] .callout { max-width: var(--make-w); }
+.make-sec { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); }
+.make-sec h3.section { margin-top: 0; }
+.mini-gear { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0; }
+.mini-gear .gear-item { flex: 0 0 170px; }
+.mini-gear .gear-item img { height: 130px; padding: 8px; }
+.mini-gear .gear-item figcaption { padding: 8px 10px 10px; font-size: .825rem; }
+.mini-gear .gear-item figcaption span { font-size: .75rem; display: block; line-height: 1.35; }
+.mini-gear.stack { flex-direction: column; margin: 0; }
+.mini-gear.stack .gear-item { flex: none; width: 200px; }
+.make-sec .extra-info { margin-top: 0; }
+.make-sec .extra-info p { margin: 0 0 4px; }
+.tips { background: var(--accent-soft); border-radius: var(--radius); padding: 12px 16px; margin: 18px 0 0; font-size: .95rem; }
+.tips > strong { display: block; margin-bottom: 4px; }
+.tips ul { margin: 0; padding-left: 1.2em; }
+.tips li { margin: 4px 0; }
+.machine-row { display: flex; gap: 20px; align-items: flex-start; margin: 18px 0; }
+.temp-fig { margin: 0; flex: 0 1 340px; }
+.temp-fig img { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
+.temp-fig figcaption { margin-top: 10px; }
+.tips-row { display: flex; gap: 20px; align-items: stretch; }
+.tips-row .tips { flex: 1; margin: 0; }
+.tips-photo { margin: 0; flex: 0 0 200px; }
+.tips-photo img { width: 100%; height: 100%; max-height: 220px; object-fit: cover; object-position: center 38%; border-radius: var(--radius); display: block; }
+.tips-photo figcaption { font-size: .75rem; color: var(--muted); margin-top: 6px; }
+@media (max-width: 640px) {
+  .machine-row, .tips-row { flex-direction: column; }
+  .temp-fig { flex: none; width: 100%; }
+  .mini-gear.stack { flex-direction: row; flex-wrap: wrap; }
+  .mini-gear .gear-item, .mini-gear.stack .gear-item { flex: 0 0 calc(50% - 6px); width: auto; }
+  .tips-photo { flex: none; width: 100%; }
+  .tips-photo img { max-height: 260px; }
+}
