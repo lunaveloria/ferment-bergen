@@ -299,7 +299,7 @@
   function setupContact() {
     const link = $("#contact-link");
     if (CFG.CONTACT_EMAIL) link.href = "mailto:" + CFG.CONTACT_EMAIL;
-    else link.hidden = true;
+    else $("#contact-wrap").hidden = true;
   }
 
   // ---------- Start ----------
