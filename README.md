@@ -1,4 +1,4 @@
-# Ferment Bergen
+# Små Venner
 
 Static website (GitHub Pages) + Google Apps Script backend (orders and reviews go into a Google Sheet).
 
@@ -14,7 +14,7 @@ Static website (GitHub Pages) + Google Apps Script backend (orders and reviews g
 
 ## 1. Backend: Google Sheet + Apps Script
 
-1. Create a new Google Sheet, e.g. "Ferment Bergen orders".
+1. Create a new Google Sheet, e.g. "Små Venner orders".
 2. In the Sheet: **Extensions → Apps Script**. Delete what's there and paste in all of `apps-script/Code.gs`.
 3. Edit the settings at the top (email, products). Save.
 4. In the function dropdown pick **setup**, click **Run**, and approve the permissions (Google warns that the app isn't verified: click *Advanced → Go to project*). This creates the *Bestillinger* (orders) and *Omtaler* (reviews) tabs.

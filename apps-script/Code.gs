@@ -1,5 +1,5 @@
 /**
- * Ferment Bergen backend: Google Apps Script bound to a Google Sheet.
+ * Små Venner backend: Google Apps Script bound to a Google Sheet.
  *
  * - POST {type:"order", ...}  -> new row in "Orders" + email to you
  * - POST {type:"review", ...} -> new row in "Reviews" (hidden until you tick "Approved")
@@ -11,7 +11,7 @@
 // ===== Settings =====
 const NOTIFY_EMAIL = "";          // where order emails go; empty = the Google account that owns the script
 const SEND_CUSTOMER_CONFIRMATION = true;
-const BRAND = "Ferment Bergen";
+const BRAND = "Små Venner";
 const POSTCODE_MIN = 5003;        // keep in sync with config.js
 const POSTCODE_MAX = 5299;
 const PRODUCTS = {                // keep ids in sync with config.js
