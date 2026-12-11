@@ -13,7 +13,7 @@ window.SITE_CONFIG = {
 
   // Products shown on the order page. Edit names and prices (NOK).
   PRODUCTS: [
-    { id: "jar-500", name: "Krukke, 500 ml", price: 0, note: "TODO: sett pris" },
-    { id: "jar-1000", name: "Krukke, 1 liter", price: 0, note: "TODO: sett pris" },
+    { id: "jar-500", name: "Glass, 500 ml", price: 0, note: "TODO: sett pris" },
+    { id: "jar-1000", name: "Glass, 1 liter", price: 0, note: "TODO: sett pris" },
   ],
 };

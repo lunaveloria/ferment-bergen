@@ -15,8 +15,8 @@ const BRAND = "Ferment Bergen";
 const POSTCODE_MIN = 5003;        // keep in sync with config.js
 const POSTCODE_MAX = 5299;
 const PRODUCTS = {                // keep ids in sync with config.js
-  "jar-500": "Krukke, 500 ml",
-  "jar-1000": "Krukke, 1 liter",
+  "jar-500": "Glass, 500 ml",
+  "jar-1000": "Glass, 1 liter",
 };
 
 const ORDERS = "Bestillinger";
