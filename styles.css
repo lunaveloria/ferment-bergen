@@ -143,6 +143,8 @@ a { color: var(--accent); }
 .gear.compact { grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
 .gear.compact .gear-item img { height: 130px; padding: 8px; }
 .gear.compact .gear-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.gear-icon { height: 190px; display: flex; align-items: center; justify-content: center; background: #fff; color: var(--accent); }
+.gear.compact .gear-icon { height: 130px; }
 .gear.compact .gear-item figcaption { padding: 8px 10px 10px; font-size: .825rem; }
 .gear.compact .gear-item figcaption span { font-size: .75rem; display: block; line-height: 1.35; }
 .figure { margin: 40px auto 0; max-width: 450px; }
