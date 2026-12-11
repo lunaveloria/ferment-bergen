@@ -192,3 +192,4 @@ a { color: var(--accent); }
 .qty-btn:hover { border-color: var(--accent); }
 .price-rule { margin: 0 0 18px; padding-left: 1.2em; }
 .price-rule li { margin: 2px 0; }
+.starter-gear { max-width: 460px; margin: 20px 0 24px; }
