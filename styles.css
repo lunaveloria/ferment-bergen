@@ -247,3 +247,9 @@ a { color: var(--accent); }
   .tips-photo { flex: none; width: 100%; }
   .tips-photo img { max-height: 260px; }
 }
+.visual-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; align-items: stretch; }
+.visual-pair figure { margin: 0; display: flex; flex-direction: column; }
+.visual-pair img { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
+.visual-pair img.cover { flex: 1; min-height: 0; height: 100%; object-fit: cover; object-position: center 38%; }
+.visual-pair figcaption { font-size: .75rem; color: var(--muted); margin-top: 6px; }
+@media (max-width: 640px) { .visual-pair { grid-template-columns: 1fr; } .visual-pair img.cover { height: 300px; } }
