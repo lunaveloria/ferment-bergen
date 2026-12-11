@@ -6,7 +6,7 @@
   <title>Ferment Bergen · 36-timers yoghurt med L. reuteri</title>
   <meta name="description" content="36-timers yoghurt med L. reuteri, laget i små porsjoner i Bergen. Les hva det er, se forskningen, og lær å lage din egen.">
   <!-- Bump ?v= when styles.css or the .js files change, so browsers fetch the new version -->
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
   <header class="site-header">
@@ -92,14 +92,16 @@
               <label>Telefon<input name="phone" required maxlength="20" inputmode="tel" autocomplete="tel"></label>
               <label class="span-2">E-post<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
 
-              <label>Produkt<select name="product" required id="product-select"></select></label>
-              <label>Antall<input name="quantity" type="number" min="1" max="99" value="1" required></label>
+              <fieldset class="span-2 qty-row">
+                <legend>Antall glass (du kan blande begge typene)</legend>
+                <div id="qty-inputs"><!-- fylles fra config.js --></div>
+              </fieldset>
               <p class="order-total span-2" aria-live="polite"></p>
 
               <fieldset class="span-2 radio-row">
                 <legend>Hvordan vil du få den?</legend>
-                <label><input type="radio" name="delivery" value="pickup" checked> Henting</label>
-                <label><input type="radio" name="delivery" value="delivery"> Levering i Bergen</label>
+                <label><input type="radio" name="delivery" value="pickup" checked> Henting (gratis)</label>
+                <label><input type="radio" name="delivery" value="delivery"> Levering i Bergen (299 kr)</label>
               </fieldset>
 
               <div class="span-2 delivery-fields" hidden>
@@ -249,8 +251,8 @@
     </div>
   </footer>
 
-  <script src="config.js?v=10"></script>
-  <script src="content.js?v=10"></script>
+  <script src="config.js?v=11"></script>
+  <script src="content.js?v=11"></script>
   <script src="app.js?v=10"></script>
 </body>
 </html>

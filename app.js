@@ -58,19 +58,20 @@
   // ---------- Products + order form ----------
   function renderProducts() {
     const list = $("#product-list");
-    const select = $("#product-select");
+    const qtyBox = $("#qty-inputs");
     const products = CFG.PRODUCTS || [];
     list.innerHTML = products
       .map((p) => `
         <div class="product">
           <strong>${esc(p.name)}</strong>
           <div class="price">${esc(p.price)} kr <span class="per">per glass</span></div>
-          <div class="small muted">ved ${esc(CFG.BULK_MIN)} glass eller flere (ellers ${esc(CFG.SMALL_PRICE)} kr per glass)</div>
+          <div class="small muted">ved ${esc(CFG.BULK_MIN)} glass eller flere til sammen (ellers ${esc(CFG.SMALL_PRICE)} kr per glass)</div>
           ${p.note ? `<div class="small muted">${esc(p.note)}</div>` : ""}
         </div>`)
       .join("");
-    select.innerHTML = products
-      .map((p) => `<option value="${esc(p.id)}">${esc(p.name)}</option>`)
+    qtyBox.innerHTML = products
+      .map((p, i) => `<label class="qty-item"><span>${esc(p.name)}</span>
+        <input name="qty_${esc(p.id)}" type="number" min="0" max="99" value="${i === 0 ? 1 : 0}" inputmode="numeric"></label>`)
       .join("");
   }
 
@@ -80,15 +81,25 @@
     const status = $(".form-status", form);
 
     const totalEl = $(".order-total", form);
+    function readItems() {
+      return (CFG.PRODUCTS || [])
+        .map((p) => ({ p, qty: Math.max(0, Math.min(99, parseInt(form["qty_" + p.id].value, 10) || 0)) }))
+        .filter((x) => x.qty > 0);
+    }
     function updateTotal() {
-      const p = (CFG.PRODUCTS || []).find((x) => x.id === form.product.value);
-      const qty = Math.max(1, Math.min(99, parseInt(form.quantity.value, 10) || 1));
-      if (!p) { totalEl.textContent = ""; return; }
-      const bulk = qty >= CFG.BULK_MIN;
-      const each = bulk ? p.price : CFG.SMALL_PRICE;
-      const missing = CFG.BULK_MIN - qty;
-      totalEl.innerHTML = `Pris: ${qty} × ${each} kr = <strong>${qty * each} kr</strong>` +
-        (bulk ? "" : `<br><span class="small muted">Bestiller du ${missing} glass til, koster det ${p.price} kr per glass.</span>`);
+      const items = readItems();
+      const count = items.reduce((n, x) => n + x.qty, 0);
+      if (!count) { totalEl.innerHTML = `<span class="muted">Velg minst ett glass.</span>`; return; }
+      const bulk = count >= CFG.BULK_MIN;
+      const lines = items.map(({ p, qty }) => {
+        const each = bulk ? p.price : CFG.SMALL_PRICE;
+        return `${qty} × ${esc(p.name)} à ${each} kr`;
+      });
+      const total = items.reduce((n, { p, qty }) => n + qty * (bulk ? p.price : CFG.SMALL_PRICE), 0);
+      const fee = form.delivery.value === "delivery" ? CFG.DELIVERY_FEE : 0;
+      if (fee) lines.push(`Levering i Bergen: ${fee} kr`);
+      totalEl.innerHTML = lines.join("<br>") + `<br>Totalt ${count} glass${fee ? " med levering" : ""}: <strong>${total + fee} kr</strong>` +
+        (bulk ? "" : `<br><span class="small muted">Bestiller du ${CFG.BULK_MIN - count} glass til (av hvilken som helst type), blir prisen 99/119 kr per glass.</span>`);
     }
     form.addEventListener("input", updateTotal);
     form.addEventListener("reset", () => setTimeout(updateTotal));
@@ -109,6 +120,13 @@
       if (!form.reportValidity()) return;
 
       const data = Object.fromEntries(new FormData(form));
+      const items = readItems();
+      if (!items.length) {
+        setStatus(status, "err", "Velg minst ett glass.");
+        return;
+      }
+      for (const k of Object.keys(data)) if (k.startsWith("qty_")) delete data[k];
+      data.items = Object.fromEntries(items.map(({ p, qty }) => [p.id, qty]));
       if (data.delivery === "delivery") {
         const pc = parseInt(data.postcode, 10);
         if (!(pc >= CFG.POSTCODE_MIN && pc <= CFG.POSTCODE_MAX)) {

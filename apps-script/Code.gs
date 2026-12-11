@@ -22,6 +22,7 @@ const PRODUCTS = {                // keep ids in sync with config.js
 const PRICES = { "glass-180": 99, "glass-180-flote": 119 };
 const BULK_MIN = 7;
 const SMALL_PRICE = 299;
+const DELIVERY_FEE = 299;         // NOK, delivery in Bergen. Pick-up is free.
 
 const ORDERS = "Bestillinger";
 const REVIEWS = "Omtaler";
@@ -90,29 +91,37 @@ function handleOrder_(d) {
   const name = clean_(d.name, 80);
   const phone = clean_(d.phone, 20);
   const email = clean_(d.email, 120);
-  const product = PRODUCTS[d.product] ? d.product : "";
-  const qty = Math.max(1, Math.min(99, parseInt(d.quantity, 10) || 1));
+  // items: { productId: quantity }. Unknown ids are ignored, each quantity is clamped to 0–99.
+  const raw = d.items && typeof d.items === "object" ? d.items : {};
+  const items = Object.keys(PRODUCTS)
+    .map((id) => ({ id, qty: Math.max(0, Math.min(99, parseInt(raw[id], 10) || 0)) }))
+    .filter((x) => x.qty > 0);
+  const qty = items.reduce((n, x) => n + x.qty, 0);
   const delivery = d.delivery === "delivery" ? "delivery" : "pickup";
   const address = delivery === "delivery" ? clean_(d.address, 120) : "";
   const postcode = delivery === "delivery" ? clean_(d.postcode, 4) : "";
 
-  if (!name || !phone || !isEmail_(email) || !product) return json_({ ok: false, error: "missing-fields" });
+  if (!name || !phone || !isEmail_(email) || !qty) return json_({ ok: false, error: "missing-fields" });
   if (delivery === "delivery") {
     const pc = parseInt(postcode, 10);
     if (!address || !(pc >= POSTCODE_MIN && pc <= POSTCODE_MAX)) return json_({ ok: false, error: "outside-area" });
   }
 
-  const each = qty >= BULK_MIN ? PRICES[product] : SMALL_PRICE;
-  const total = qty * each;
+  const bulk = qty >= BULK_MIN;
+  const priced = items.map((x) => ({ ...x, each: bulk ? PRICES[x.id] : SMALL_PRICE }));
+  const fee = delivery === "delivery" ? DELIVERY_FEE : 0;
+  const total = priced.reduce((n, x) => n + x.qty * x.each, 0) + fee;
+  const productText = priced.map((x) => `${x.qty} × ${PRODUCTS[x.id]}`).join("; ");
 
-  const row = [new Date(), "Ny", name, phone, email, PRODUCTS[product], qty, total,
+  const row = [new Date(), "Ny", name, phone, email, productText, qty, total,
     delivery === "delivery" ? "Levering" : "Henting", address, postcode,
     clean_(d.when, 80), clean_(d.message, 600)];
   SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ORDERS).appendRow(row.map(safeCell_));
 
   const summary =
-    `${qty} × ${PRODUCTS[product]}\n` +
-    `Pris: ${qty} × ${each} kr = ${total} kr (betales ikke på nettsiden)\n` +
+    priced.map((x) => `${x.qty} × ${PRODUCTS[x.id]} à ${x.each} kr\n`).join("") +
+    (fee ? `Levering i Bergen: ${fee} kr\n` : "") +
+    `Totalt: ${total} kr (betales ikke på nettsiden)\n` +
     (delivery === "delivery" ? `Levering til: ${address}, ${postcode}\n` : "Henting\n") +
     (d.when ? `Ønsket tid: ${clean_(d.when, 80)}\n` : "") +
     (d.message ? `Melding: ${clean_(d.message, 600)}\n` : "");
@@ -120,7 +129,7 @@ function handleOrder_(d) {
   MailApp.sendEmail({
     to: NOTIFY_EMAIL || Session.getEffectiveUser().getEmail(),
     replyTo: email,
-    subject: `Ny bestilling: ${name} (${qty} × ${PRODUCTS[product]})`,
+    subject: `Ny bestilling: ${name} (${qty} glass, ${total} kr)`,
     body: `${name}\n${phone}\n${email}\n\n${summary}`,
   });
 

@@ -11,10 +11,12 @@ window.SITE_CONFIG = {
   POSTCODE_MIN: 5003,
   POSTCODE_MAX: 5299,
 
-  // Prices (NOK). "price" applies when the order has at least BULK_MIN glasses;
-  // smaller orders cost SMALL_PRICE per glass. Must match apps-script/Code.gs.
+  // Prices (NOK). "price" applies when the order has at least BULK_MIN glasses
+  // in total (both kinds count together); smaller orders cost SMALL_PRICE per glass. Must match apps-script/Code.gs.
   BULK_MIN: 7,
   SMALL_PRICE: 299,
+  // Delivery fee in Bergen (NOK). Pick-up is free.
+  DELIVERY_FEE: 299,
 
   // Products shown on the order page.
   PRODUCTS: [
