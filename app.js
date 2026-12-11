@@ -13,7 +13,7 @@
 
   // ---------- Tabs (routing via #species/page) ----------
   function route() {
-    let [species, page] = (location.hash.slice(1) || DEFAULT_ROUTE).split("/");
+    let [species, page, anchor] = (location.hash.slice(1) || DEFAULT_ROUTE).split("/");
     // In-page anchors like #order or #reviews belong to the yoghurt page
     if (["order", "reviews"].includes(species)) {
       const anchor = species;
@@ -26,7 +26,9 @@
     if (!section) { location.hash = DEFAULT_ROUTE; return; }
     if (!$(`[data-page="${page}"]`, section)) page = "yoghurt";
     showPage(species, page);
-    window.scrollTo(0, 0);
+    const target = anchor && document.getElementById(anchor);
+    if (target) target.scrollIntoView({ behavior: "smooth" });
+    else window.scrollTo(0, 0);
   }
 
   function showPage(species, page) {
