@@ -18,11 +18,15 @@ const PRODUCTS = {                // keep ids in sync with config.js
   "glass-180": "36-timers yoghurt, 180 ml",
   "glass-180-flote": "36-timers yoghurt med fløte, 180 ml",
 };
+// Prices in NOK, keep in sync with config.js. PRICES apply from BULK_MIN glasses.
+const PRICES = { "glass-180": 99, "glass-180-flote": 119 };
+const BULK_MIN = 7;
+const SMALL_PRICE = 299;
 
 const ORDERS = "Bestillinger";
 const REVIEWS = "Omtaler";
 const ORDER_HEADERS = ["Mottatt", "Status", "Navn", "Telefon", "E-post", "Produkt", "Antall",
-  "Levering", "Adresse", "Postnummer", "Ønsket tid", "Melding"];
+  "Sum (kr)", "Levering", "Adresse", "Postnummer", "Ønsket tid", "Melding"];
 const REVIEW_HEADERS = ["Mottatt", "Godkjent", "Navn", "Vurdering", "Omtale", "E-post"];
 
 // ===== One-time setup: creates the two tabs with headers =====
@@ -98,13 +102,17 @@ function handleOrder_(d) {
     if (!address || !(pc >= POSTCODE_MIN && pc <= POSTCODE_MAX)) return json_({ ok: false, error: "outside-area" });
   }
 
-  const row = [new Date(), "Ny", name, phone, email, PRODUCTS[product], qty,
+  const each = qty >= BULK_MIN ? PRICES[product] : SMALL_PRICE;
+  const total = qty * each;
+
+  const row = [new Date(), "Ny", name, phone, email, PRODUCTS[product], qty, total,
     delivery === "delivery" ? "Levering" : "Henting", address, postcode,
     clean_(d.when, 80), clean_(d.message, 600)];
   SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ORDERS).appendRow(row.map(safeCell_));
 
   const summary =
     `${qty} × ${PRODUCTS[product]}\n` +
+    `Pris: ${qty} × ${each} kr = ${total} kr (betales ikke på nettsiden)\n` +
     (delivery === "delivery" ? `Levering til: ${address}, ${postcode}\n` : "Henting\n") +
     (d.when ? `Ønsket tid: ${clean_(d.when, 80)}\n` : "") +
     (d.message ? `Melding: ${clean_(d.message, 600)}\n` : "");

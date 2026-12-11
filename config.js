@@ -11,9 +11,14 @@ window.SITE_CONFIG = {
   POSTCODE_MIN: 5003,
   POSTCODE_MAX: 5299,
 
-  // Products shown on the order page. Edit names and prices (NOK).
+  // Prices (NOK). "price" applies when the order has at least BULK_MIN glasses;
+  // smaller orders cost SMALL_PRICE per glass. Must match apps-script/Code.gs.
+  BULK_MIN: 7,
+  SMALL_PRICE: 299,
+
+  // Products shown on the order page.
   PRODUCTS: [
-    { id: "glass-180", name: "36-timers yoghurt, 180 ml", price: 0, note: "TODO: sett pris" },
-    { id: "glass-180-flote", name: "36-timers yoghurt med fløte, 180 ml", price: 0, note: "Kremere, med mer fløtesmak. TODO: sett pris" },
+    { id: "glass-180", name: "36-timers yoghurt, 180 ml", price: 99, note: "" },
+    { id: "glass-180-flote", name: "36-timers yoghurt med fløte, 180 ml", price: 119, note: "Kremere, med mer fløtesmak." },
   ],
 };

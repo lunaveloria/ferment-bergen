@@ -64,12 +64,13 @@
       .map((p) => `
         <div class="product">
           <strong>${esc(p.name)}</strong>
-          <div class="price">${p.price ? esc(p.price) + " kr" : "–"}</div>
+          <div class="price">${esc(p.price)} kr <span class="per">per glass</span></div>
+          <div class="small muted">ved ${esc(CFG.BULK_MIN)} glass eller flere (ellers ${esc(CFG.SMALL_PRICE)} kr per glass)</div>
           ${p.note ? `<div class="small muted">${esc(p.note)}</div>` : ""}
         </div>`)
       .join("");
     select.innerHTML = products
-      .map((p) => `<option value="${esc(p.id)}">${esc(p.name)}${p.price ? " – " + esc(p.price) + " kr" : ""}</option>`)
+      .map((p) => `<option value="${esc(p.id)}">${esc(p.name)}</option>`)
       .join("");
   }
 
@@ -77,6 +78,21 @@
     const form = $("#order-form");
     const deliveryFields = $(".delivery-fields", form);
     const status = $(".form-status", form);
+
+    const totalEl = $(".order-total", form);
+    function updateTotal() {
+      const p = (CFG.PRODUCTS || []).find((x) => x.id === form.product.value);
+      const qty = Math.max(1, Math.min(99, parseInt(form.quantity.value, 10) || 1));
+      if (!p) { totalEl.textContent = ""; return; }
+      const bulk = qty >= CFG.BULK_MIN;
+      const each = bulk ? p.price : CFG.SMALL_PRICE;
+      const missing = CFG.BULK_MIN - qty;
+      totalEl.innerHTML = `Pris: ${qty} × ${each} kr = <strong>${qty * each} kr</strong>` +
+        (bulk ? "" : `<br><span class="small muted">Bestiller du ${missing} glass til, koster det ${p.price} kr per glass.</span>`);
+    }
+    form.addEventListener("input", updateTotal);
+    form.addEventListener("reset", () => setTimeout(updateTotal));
+    updateTotal();
 
     form.addEventListener("change", (e) => {
       if (e.target.name === "delivery") {
