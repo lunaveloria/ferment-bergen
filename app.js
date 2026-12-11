@@ -90,17 +90,21 @@
       const count = items.reduce((n, x) => n + x.qty, 0);
       if (!count) { totalEl.innerHTML = `<span class="muted">Velg minst ett glass.</span>`; return; }
       const bulk = count >= CFG.BULK_MIN;
-      const lines = items.map(({ p, qty }) => {
+      const kr = (n) => n.toLocaleString("nb-NO") + " kr";
+      const row = (label, detail, amount) =>
+        `<div class="r-row"><span>${label}${detail ? `<small>${detail}</small>` : ""}</span><span>${kr(amount)}</span></div>`;
+      const rows = items.map(({ p, qty }) => {
         const each = bulk ? p.price : CFG.SMALL_PRICE;
-        return `${qty} × ${esc(p.name)} à ${each} kr`;
+        return row(esc(p.name), `${qty} × ${each} kr`, qty * each);
       });
       const total = items.reduce((n, { p, qty }) => n + qty * (bulk ? p.price : CFG.SMALL_PRICE), 0);
       const fee = form.delivery.value === "delivery" ? CFG.DELIVERY_FEE : 0;
       const pant = count * CFG.DEPOSIT;
-      lines.push(`Pant: ${count} × ${CFG.DEPOSIT} kr = ${pant} kr`);
-      if (fee) lines.push(`Levering: ${fee} kr`);
-      totalEl.innerHTML = lines.join("<br>") + `<br>Totalt: <strong>${total + pant + fee} kr</strong>` +
-        (bulk ? "" : `<br><span class="small muted">Tips: ${CFG.BULK_MIN - count} glass til, så blir prisen 99/119 kr per glass.</span>`);
+      rows.push(row("Pant", `${count} × ${CFG.DEPOSIT} kr, får du tilbake`, pant));
+      if (fee) rows.push(row("Levering i Bergen", "", fee));
+      totalEl.innerHTML = rows.join("") +
+        `<div class="r-row r-total"><span>Totalt</span><span>${kr(total + pant + fee)}</span></div>` +
+        (bulk ? "" : `<p class="r-tip">💡 Bestill ${CFG.BULK_MIN - count} glass til, så blir prisen 99/119 kr per glass.</p>`);
     }
     form.addEventListener("click", (e) => {
       const b = e.target.closest(".qty-btn");
