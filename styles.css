@@ -162,3 +162,6 @@ a { color: var(--accent); }
   .span-2 { grid-column: auto; }
   .page-tabs a { padding: 10px 12px; font-size: .95rem; }
 }
+.gear-link { display: block; }
+.gear-link img { display: block; transition: opacity .15s; }
+.gear-link:hover img, .gear-link:focus-visible img { opacity: .8; }
