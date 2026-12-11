@@ -15,15 +15,15 @@ const BRAND = "Ferment Bergen";
 const POSTCODE_MIN = 5003;        // keep in sync with config.js
 const POSTCODE_MAX = 5299;
 const PRODUCTS = {                // keep ids in sync with config.js
-  "glass-180": "36-timers yoghurt, 180 ml",
-  "glass-180-flote": "36-timers yoghurt med fløte, 180 ml",
+  "glass-180": "36-timers yoghurt",
+  "glass-180-flote": "36-timers yoghurt med fløte",
 };
 // Prices in NOK, keep in sync with config.js. PRICES apply from BULK_MIN glasses.
 const PRICES = { "glass-180": 99, "glass-180-flote": 119 };
 const BULK_MIN = 7;
 const SMALL_PRICE = 299;
-const DELIVERY_FEE = 299;
-const DEPOSIT = 49;               // NOK pant per glass, refunded when returned         // NOK, delivery in Bergen. Pick-up is free.
+const DELIVERY_FEE = 299;         // NOK, delivery in Bergen. Pick-up is free.
+const DEPOSIT = 49;               // NOK pant per glass, refunded when returned
 
 const ORDERS = "Bestillinger";
 const REVIEWS = "Omtaler";

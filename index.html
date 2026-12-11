@@ -6,7 +6,7 @@
   <title>Ferment Bergen · 36-timers yoghurt med L. reuteri</title>
   <meta name="description" content="36-timers yoghurt med L. reuteri, hjemmelaget i Bergen. Les hva det er, se forskningen, og lær å lage din egen.">
   <!-- Bump ?v= when styles.css or the .js files change, so browsers fetch the new version -->
-  <link rel="stylesheet" href="styles.css?v=26">
+  <link rel="stylesheet" href="styles.css?v=27">
 </head>
 <body>
   <header class="site-header">
@@ -100,25 +100,15 @@
 
         <section id="order" class="section">
           <h2>Bestill (kun Bergen)</h2>
-          <p>Yoghurten selges i <strong>180 ml glass</strong> og leveres eller hentes lokalt i Bergen.<br>Send en bestilling, så bekrefter jeg på telefon eller e-post. <strong>Du betaler ikke noe på denne nettsiden.</strong></p>
-          <p class="pant-note"><span aria-hidden="true">♻</span> Det er <strong>49 kr i pant</strong> per glass. Lever tilbake glassene, så gjenbruker jeg dem, og du får panten tilbake.</p>
-
-          <div class="products" id="product-list"><!-- fylles fra config.js --></div>
+          <p>Send en bestilling, så bekrefter jeg på telefon eller e-post. <strong>Du betaler ikke noe her.</strong></p>
 
           <form id="order-form" class="card form" novalidate>
+            <div class="products" id="qty-inputs"><!-- fylles fra config.js --></div>
+            <p class="small muted price-rule">Prisene gjelder fra 7 glass til sammen, ellers 299 kr per glass. Pant 49 kr per glass, som du får tilbake når du leverer glassene.</p>
+
             <div class="form-grid">
-              <label>Navn<input name="name" required maxlength="80" autocomplete="name"></label>
-              <label>Telefon<input name="phone" required maxlength="20" inputmode="tel" autocomplete="tel"></label>
-              <label class="span-2">E-post<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
-
-              <fieldset class="span-2 qty-row">
-                <legend>Antall glass (du kan blande begge typene)</legend>
-                <div id="qty-inputs"><!-- fylles fra config.js --></div>
-              </fieldset>
-              <p class="order-total span-2" aria-live="polite"></p>
-
               <fieldset class="span-2 radio-row">
-                <legend>Hvordan vil du få den?</legend>
+                <legend>Henting eller levering</legend>
                 <label><input type="radio" name="delivery" value="pickup" checked> Henting (gratis)</label>
                 <label><input type="radio" name="delivery" value="delivery"> Levering i Bergen (299 kr)</label>
               </fieldset>
@@ -130,8 +120,12 @@
                 </div>
               </div>
 
-              <label class="span-2">Ønsket dag / tid <span class="muted">(valgfritt)</span><input name="when" maxlength="80"></label>
-              <label class="span-2">Melding <span class="muted">(valgfritt)</span><textarea name="message" rows="3" maxlength="600"></textarea></label>
+              <p class="order-total span-2" aria-live="polite"></p>
+
+              <label>Navn<input name="name" required maxlength="80" autocomplete="name"></label>
+              <label>Telefon<input name="phone" required maxlength="20" inputmode="tel" autocomplete="tel"></label>
+              <label class="span-2">E-post<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+              <label class="span-2">Melding <span class="muted">(valgfritt)</span><textarea name="message" rows="2" maxlength="600" placeholder="F.eks. når det passer å hente eller få levert"></textarea></label>
 
               <!-- Spamfelle: mennesker ser aldri dette feltet -->
               <label class="hp" aria-hidden="true">Nettside<input name="website" tabindex="-1" autocomplete="off"></label>
@@ -176,7 +170,7 @@
       <article data-page="science" class="page wrap" hidden>
         <h2>Forskningen</h2>
         <div class="callout">
-          <p><strong>Slik leser du dette:</strong> mange studier av L. reuteri er gjort på <strong>mus</strong>, og resultatene avhenger av <strong>hvilken stamme</strong> som er brukt . Her er bare studier på stammene jeg bruker: <strong>DSM 17938</strong> og <strong>ATCC PTA 6475</strong> (begge i BioGaia Gastrus). Stammen LRDR i MyReuteri har jeg ikke funnet publiserte studier på. Hver studie under viser hva slags studie det er. Følg lenkene for å lese de originale artiklene (på engelsk).</p>
+          <p><strong>Slik leser du dette:</strong> mange studier av L. reuteri er gjort på <strong>mus</strong>, og resultatene avhenger av <strong>hvilken stamme</strong> som er brukt. Her er bare studier på stammene jeg bruker: <strong>DSM 17938</strong> og <strong>ATCC PTA 6475</strong> (begge i BioGaia Gastrus). Stammen LRDR i MyReuteri har jeg ikke funnet publiserte studier på. Hver studie under viser hva slags studie det er. Følg lenkene for å lese de originale artiklene (på engelsk).</p>
         </div>
         <div class="filters" id="study-filters"></div>
         <div id="study-list" class="study-list"></div>
@@ -274,8 +268,8 @@
     </div>
   </footer>
 
-  <script src="config.js?v=26"></script>
-  <script src="content.js?v=26"></script>
-  <script src="app.js?v=26"></script>
+  <script src="config.js?v=27"></script>
+  <script src="content.js?v=27"></script>
+  <script src="app.js?v=27"></script>
 </body>
 </html>

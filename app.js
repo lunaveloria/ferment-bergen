@@ -57,21 +57,20 @@
 
   // ---------- Products + order form ----------
   function renderProducts() {
-    const list = $("#product-list");
     const qtyBox = $("#qty-inputs");
     const products = CFG.PRODUCTS || [];
-    list.innerHTML = products
-      .map((p) => `
+    qtyBox.innerHTML = products
+      .map((p, i) => `
         <div class="product">
           <strong>${esc(p.name)}</strong>
-          <div class="price">${esc(p.price)} kr <span class="per">per glass</span></div>
-          <div class="small muted">ved ${esc(CFG.BULK_MIN)} glass eller flere til sammen (ellers ${esc(CFG.SMALL_PRICE)} kr per glass)</div>
+          <div class="price">${esc(p.price)} kr <span class="per">per glass (180 ml)</span></div>
           ${p.note ? `<div class="small muted">${esc(p.note)}</div>` : ""}
+          <div class="qty-control">
+            <button type="button" class="qty-btn" data-step="-1" data-for="qty_${esc(p.id)}" aria-label="Ett glass færre">−</button>
+            <input name="qty_${esc(p.id)}" type="number" min="0" max="99" value="${i === 0 ? 1 : 0}" inputmode="numeric" aria-label="Antall glass ${esc(p.name)}">
+            <button type="button" class="qty-btn" data-step="1" data-for="qty_${esc(p.id)}" aria-label="Ett glass til">+</button>
+          </div>
         </div>`)
-      .join("");
-    qtyBox.innerHTML = products
-      .map((p, i) => `<label class="qty-item"><span>${esc(p.name)}</span>
-        <input name="qty_${esc(p.id)}" type="number" min="0" max="99" value="${i === 0 ? 1 : 0}" inputmode="numeric"></label>`)
       .join("");
   }
 
@@ -99,11 +98,17 @@
       const fee = form.delivery.value === "delivery" ? CFG.DELIVERY_FEE : 0;
       const pant = count * CFG.DEPOSIT;
       lines.push(`Pant: ${count} × ${CFG.DEPOSIT} kr = ${pant} kr`);
-      if (fee) lines.push(`Levering i Bergen: ${fee} kr`);
+      if (fee) lines.push(`Levering: ${fee} kr`);
       totalEl.innerHTML = lines.join("<br>") + `<br>Totalt: <strong>${total + pant + fee} kr</strong>` +
-        `<br><span class="small muted">Du får ${pant} kr i pant tilbake når du leverer glassene.</span>` +
-        (bulk ? "" : `<br><span class="small muted">Bestiller du ${CFG.BULK_MIN - count} glass til (av hvilken som helst type), blir prisen 99/119 kr per glass.</span>`);
+        (bulk ? "" : `<br><span class="small muted">Tips: ${CFG.BULK_MIN - count} glass til, så blir prisen 99/119 kr per glass.</span>`);
     }
+    form.addEventListener("click", (e) => {
+      const b = e.target.closest(".qty-btn");
+      if (!b) return;
+      const input = form[b.dataset.for];
+      input.value = Math.max(0, Math.min(99, (parseInt(input.value, 10) || 0) + Number(b.dataset.step)));
+      updateTotal();
+    });
     form.addEventListener("input", updateTotal);
     form.addEventListener("reset", () => setTimeout(updateTotal));
     updateTotal();
