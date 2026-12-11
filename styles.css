@@ -174,3 +174,7 @@ a { color: var(--accent); }
 .photo img { width: 100%; height: 340px; object-fit: cover; object-position: center 38%; border-radius: var(--radius); display: block; }
 .photo figcaption { font-size: .75rem; color: var(--muted); margin-top: 6px; }
 .photo figcaption a { color: inherit; }
+.banner { position: relative; margin: 0 0 32px; }
+.banner img { width: 100%; height: 300px; object-fit: cover; object-position: center 45%; border-radius: var(--radius); display: block; }
+.banner figcaption { position: absolute; right: 10px; bottom: 8px; font-size: .7rem; color: #fff; background: rgba(0,0,0,.35); padding: 2px 8px; border-radius: 999px; }
+@media (max-width: 720px) { .banner img { height: 200px; } }
