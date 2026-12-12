@@ -269,9 +269,10 @@
     draw();
   }
 
-  function renderVideos(speciesId) {
-    const videos = (CONTENT[speciesId] && CONTENT[speciesId].videos) || [];
-    const grid = $("#video-list");
+  function renderVideos(speciesId, key = "videos", sel = "#video-list") {
+    const videos = (CONTENT[speciesId] && CONTENT[speciesId][key]) || [];
+    const grid = $(sel);
+    if (!grid) return;
     if (!videos.length) {
       grid.innerHTML = `<p class="muted">Videoer legges til snart.</p>`;
       return;
@@ -428,6 +429,7 @@
   loadReviews();
   renderStudies("reuteri");
   renderVideos("reuteri");
+  renderVideos("reuteri", "sideEffectVideos", "#side-effect-videos");
   setupContact();
   setupFriend();
   window.addEventListener("hashchange", route);

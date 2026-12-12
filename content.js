@@ -117,5 +117,8 @@ window.SITE_CONTENT = {
       { id: "8Bp2pMojNZo", title: "Intervju med Dr. William Davis", speaker: "Jesse Chappus (podkast)", channel: "https://www.youtube.com/@JesseChappus" },
       { id: "BJynTrn9bz4", title: "L. reuteri yogurt as a face mask?", speaker: "William Davis, MD", channel: "https://www.youtube.com/@WilliamDavisMD" },
     ],
+    sideEffectVideos: [
+      { id: "Z0r4I5gkvvg", title: "Have you had adverse effects from L reuteri or SIBO Yogurt?", speaker: "William Davis, MD", channel: "https://www.youtube.com/@WilliamDavisMD" },
+    ],
   },
 };
