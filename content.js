@@ -115,6 +115,7 @@ window.SITE_CONTENT = {
     videos: [
       { id: "S3siG27EoYM", title: "The Unique Probiotic Effects of L. reuteri", speaker: "William Davis, MD", channel: "https://www.youtube.com/@WilliamDavisMD" },
       { id: "8Bp2pMojNZo", title: "Intervju med Dr. William Davis", speaker: "Jesse Chappus (podkast)", channel: "https://www.youtube.com/@JesseChappus" },
+      { id: "BJynTrn9bz4", title: "L. reuteri yogurt as a face mask?", speaker: "William Davis, MD", channel: "https://www.youtube.com/@WilliamDavisMD" },
     ],
   },
 };
