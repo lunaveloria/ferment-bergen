@@ -151,14 +151,8 @@
           return;
         }
       }
-      const ok = await submit(form, status, { type: "order", ...data },
+      await submit(form, status, { type: "order", ...data },
         "Takk! Bestillingen er sendt. Jeg tar kontakt snart for å bekrefte.");
-      if (ok) {
-        const box = $("#after-order");
-        renderVideos("reuteri", "sideEffectVideos", "#after-order-videos");
-        box.hidden = false;
-        box.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
     });
   }
 
@@ -220,7 +214,6 @@
       if (form.address) form.address.required = false;
       if (form.postcode) form.postcode.required = false;
       setStatus(status, "ok", okMsg);
-      return true;
     } catch (err) {
       const msg = err.message === "not-configured"
         ? "Skjemaet er ikke koblet til ennå."
@@ -228,7 +221,6 @@
           ? "Beklager, jeg leverer bare i Bergen."
           : "Noe gikk galt. Prøv igjen, eller kontakt meg direkte.";
       setStatus(status, "err", msg);
-      return false;
     } finally {
       btn.disabled = false;
     }
