@@ -59,21 +59,36 @@
 
   // ---------- Products + order form ----------
   function renderProducts() {
-    const qtyBox = $("#qty-inputs");
+    const box = $("#qty-inputs");
     const products = CFG.PRODUCTS || [];
-    qtyBox.innerHTML = products
-      .map((p, i) => `
-        <div class="product">
+    const prices = products.map((p) => p.price);
+    const per = Math.min(...prices) === Math.max(...prices)
+      ? `${prices[0]} kr per glass`
+      : `${Math.min(...prices)}–${Math.max(...prices)} kr per glass`;
+    const pkgs = [
+      { n: 1, title: "1 glass", sub: "Smaksprøve eller startkultur", price: `${CFG.SMALL_PRICE} kr` },
+      { n: 7, title: "7 glass", sub: "Ett glass om dagen i en uke", price: per },
+      { n: 28, title: "28 glass", sub: "Til flere, eller til å fryse", price: per },
+    ];
+    box.innerHTML =
+      `<fieldset class="pkg-choice"><legend>Velg pakke</legend>` +
+      pkgs.map((k) => `
+        <label class="pkg">
+          <input type="radio" name="pkg" value="${k.n}"${k.n === 7 ? " checked" : ""}>
+          <strong>${k.title}</strong>
+          <span class="pkg-sub">${k.sub}</span>
+          <span class="pkg-price">${k.price}</span>
+        </label>`).join("") +
+      `</fieldset>` +
+      `<fieldset class="pkg-choice pkg-type"><legend>Velg yoghurt</legend>` +
+      products.map((p, i) => `
+        <label class="pkg">
+          <input type="radio" name="variant" value="${esc(p.id)}"${i === 0 ? " checked" : ""}>
           <strong>${esc(p.name)}</strong>
-          <div class="price">${esc(p.price)} kr <span class="per">per glass (ca. 1,6 dl)</span></div>
-          ${p.note ? `<div class="small muted">${esc(p.note)}</div>` : ""}
-          <div class="qty-control">
-            <button type="button" class="qty-btn" data-step="-1" data-for="qty_${esc(p.id)}" aria-label="Ett glass færre">−</button>
-            <input name="qty_${esc(p.id)}" type="number" min="0" max="99" value="${i === 0 ? 1 : 0}" inputmode="numeric" aria-label="Antall glass ${esc(p.name)}">
-            <button type="button" class="qty-btn" data-step="1" data-for="qty_${esc(p.id)}" aria-label="Ett glass til">+</button>
-          </div>
-        </div>`)
-      .join("");
+          <span class="pkg-sub">${p.note ? esc(p.note) : "Ca. 1,6 dl per glass"}</span>
+          <span class="pkg-price">${esc(p.price)} kr per glass</span>
+        </label>`).join("") +
+      `</fieldset>`;
   }
 
   function setupOrderForm() {
@@ -83,14 +98,19 @@
 
     const totalEl = $(".order-total", form);
     function readItems() {
-      return (CFG.PRODUCTS || [])
-        .map((p) => ({ p, qty: Math.max(0, Math.min(99, parseInt(form["qty_" + p.id].value, 10) || 0)) }))
-        .filter((x) => x.qty > 0);
+      const qty = [1, 7, 28].includes(+form.pkg.value) ? +form.pkg.value : 0;
+      const p = (CFG.PRODUCTS || []).find((x) => x.id === form.variant.value);
+      return p && qty ? [{ p, qty }] : [];
     }
     function updateTotal() {
+      const small = +form.pkg.value < CFG.BULK_MIN;
+      (CFG.PRODUCTS || []).forEach((p) => {
+        const el = form.querySelector(`input[name=variant][value="${p.id}"]`)?.closest(".pkg")?.querySelector(".pkg-price");
+        if (el) el.textContent = `${small ? CFG.SMALL_PRICE : p.price} kr per glass`;
+      });
       const items = readItems();
       const count = items.reduce((n, x) => n + x.qty, 0);
-      if (!count) { totalEl.innerHTML = `<span class="muted">Velg minst ett glass.</span>`; return; }
+      if (!count) { totalEl.innerHTML = `<span class="muted">Velg en pakke.</span>`; return; }
       const bulk = count >= CFG.BULK_MIN;
       const kr = (n) => n.toLocaleString("nb-NO") + " kr";
       const row = (label, detail, amount) =>
@@ -109,9 +129,7 @@
         `<div class="r-row r-pantrow"><span>+ Pant<small>${count} × ${CFG.DEPOSIT} kr</small></span><span>${kr(pant)}</span></div>` +
         `<p class="r-back">↩ Disse ${kr(pant)} får du tilbake når du leverer glassene etter bruk</p>` +
         `<div class="r-row r-withpant"><span>Totalt med pant</span><span>${kr(total + pant + fee)}</span></div>` +
-        `</div>` +
-        (bulk ? "" : `<p class="r-tip">💡 Bestill ${CFG.BULK_MIN - count} glass til for pakkepris.</p>`) +
-        (count > 14 ? `<p class="r-tip r-warn">⏳ Yoghurten holder seg i ca. 2 uker, så unngå å bestille for mer enn 2 uker om gangen.</p>` : "");
+        `</div>`;
     }
     form.addEventListener("click", (e) => {
       const b = e.target.closest(".qty-btn");
@@ -142,10 +160,10 @@
       const data = Object.fromEntries(new FormData(form));
       const items = readItems();
       if (!items.length) {
-        setStatus(status, "err", "Velg minst ett glass.");
+        setStatus(status, "err", "Velg en pakke.");
         return;
       }
-      for (const k of Object.keys(data)) if (k.startsWith("qty_")) delete data[k];
+      delete data.pkg; delete data.variant;
       data.items = Object.fromEntries(items.map(({ p, qty }) => [p.id, qty]));
       if (data.delivery === "delivery") {
         const pc = parseInt(data.postcode, 10);
