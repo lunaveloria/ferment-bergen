@@ -106,7 +106,7 @@
       rows.push(`<div class="r-row r-main"><span>Totalt uten pant</span><span>${kr(total + fee)}</span></div>`);
       totalEl.innerHTML = rows.join("") +
         `<div class="r-pant">` +
-        `<div class="r-row"><span>+ Pant<small>${count} × ${CFG.DEPOSIT} kr (dette får du tilbake)</small></span><span>${kr(pant)}</span></div>` +
+        `<div class="r-row"><span>+ Pant<small>${count} × ${CFG.DEPOSIT} kr (dette får du tilbake når du leverer glassene etter bruk)</small></span><span>${kr(pant)}</span></div>` +
         `<div class="r-row r-withpant"><span>Totalt med pant</span><span>${kr(total + pant + fee)}</span></div>` +
         `</div>` +
         (bulk ? "" : `<p class="r-tip">💡 Bestill ${CFG.BULK_MIN - count} glass til for pakkepris.</p>`) +
