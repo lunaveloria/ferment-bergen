@@ -284,7 +284,7 @@
             <img class="thumb" src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy">
             <button class="play" type="button" aria-label="Spill av ${esc(v.title)}">▶</button>
           </div>
-          <div class="info"><strong>${esc(v.title)}</strong><span class="small muted">${esc(v.speaker || "")}</span></div>
+          <div class="info"><strong>${esc(v.title)}</strong><span class="small muted">${v.channel ? `<a href="${esc(v.channel)}" target="_blank" rel="noopener">${esc(v.speaker || "")}</a>` : esc(v.speaker || "")}</span></div>
         </div>`)
       .join("");
     grid.addEventListener("click", (e) => {

@@ -112,6 +112,8 @@ window.SITE_CONTENT = {
 
     // Legg til YouTube-videoer her. Eksempel:
     // { id: "dQw4w9WgXcQ", title: "Dr. X om L. reuteri", speaker: "Dr. X, gastroenterolog" },
-    videos: [],
+    videos: [
+      { id: "S3siG27EoYM", title: "The Unique Probiotic Effects of L. reuteri", speaker: "William Davis, MD", channel: "https://www.youtube.com/@WilliamDavisMD" },
+    ],
   },
 };
