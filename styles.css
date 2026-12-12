@@ -38,6 +38,10 @@ a { color: var(--accent); }
 .species-tabs a { padding: 6px 14px; border-radius: 999px; text-decoration: none; color: var(--ink); border: 1px solid var(--line); font-style: italic; }
 .species-tabs a.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .species-soon { color: var(--muted); font-size: .875rem; padding: 6px 8px; }
+.header-right { display: flex; align-items: center; gap: 12px; }
+.header-order { padding: 8px 18px; text-decoration: none; border-radius: 999px; box-shadow: 0 2px 8px rgba(63,107,82,.25); }
+.header-order:hover { filter: brightness(1.08); }
+@media (max-width: 520px) { .species-soon { display: none; } .header-right { gap: 8px; } }
 
 /* Species hero + page tabs */
 .species-hero { background: var(--accent-soft); padding: 40px 0 0; border-bottom: 1px solid var(--line); }
@@ -258,3 +262,8 @@ body.no-scroll { overflow: hidden; }
 .friend-tummy .joy { display: none; }
 .friend-tummy.happy .ok { display: none; }
 .friend-tummy.happy .joy { display: inline; }
+.friend-organ { position: fixed; z-index: 999; pointer-events: none; font-size: 28px; line-height: 32px; width: 32px; text-align: center; animation: friend-organ-in .35s ease-out both; transition: opacity .5s; }
+.friend-organ.out { opacity: 0; }
+.friend-organ.bump { animation: friend-organ-bump .3s ease-out; }
+@keyframes friend-organ-in { from { transform: scale(0); opacity: 0; } 70% { transform: scale(1.25); } to { transform: scale(1); opacity: 1; } }
+@keyframes friend-organ-bump { 40% { transform: scale(1.3); } 100% { transform: scale(1); } }

@@ -329,7 +329,7 @@
     function parade() {
       if (parading) return;
       parading = true;
-      setTimeout(() => (parading = false), 10000);
+      setTimeout(() => (parading = false), 11500);
       if (calm) return;
       // En glad magesekk som tar imot hjertene
       const tummy = document.createElement("div");
@@ -353,8 +353,49 @@
       // så alle rekker fram før magesekken forsvinner.
       let open = true;
       setTimeout(() => (open = false), 7600);
-      setTimeout(() => tummy.classList.add("out"), 9200);
-      setTimeout(() => tummy.remove(), 9800);
+      setTimeout(() => tummy.classList.add("out"), 10600);
+      setTimeout(() => tummy.remove(), 11200);
+
+      // Finalen: organer dukker opp i ring rundt magen, og magen sender hjerter til alle
+      setTimeout(() => {
+        if (!tummy.isConnected) return;
+        const t = tummy.getBoundingClientRect();
+        const cx = t.left + t.width / 2, cy = t.top + t.height / 2;
+        const ORGANS = ["🧠", "🫀", "🫁", "👀", "🦴", "💪", "🦷"];
+        const R = Math.min(115, innerWidth / 2 - 30);
+        ORGANS.forEach((emoji, i) => {
+          const ang = -Math.PI / 2 + (i / ORGANS.length) * Math.PI * 2;
+          const x = cx + Math.cos(ang) * R, y = cy + Math.sin(ang) * R;
+          const o = document.createElement("span");
+          o.className = "friend-organ";
+          o.textContent = emoji;
+          o.style.left = x - 16 + "px";
+          o.style.top = y - 16 + "px";
+          o.style.animationDelay = i * 60 + "ms";
+          document.body.appendChild(o);
+          setTimeout(() => o.classList.add("out"), 2900);
+          setTimeout(() => o.remove(), 3500);
+          for (let k = 0; k < 3; k++) setTimeout(() => {
+            const h = document.createElement("span");
+            h.className = "friend-heart";
+            h.textContent = "❤";
+            h.style.left = cx - 8 + "px";
+            h.style.top = cy - 8 + "px";
+            document.body.appendChild(h);
+            const a = h.animate([
+              { transform: "translate(0,0) scale(.4)", opacity: 0 },
+              { transform: `translate(${(x - cx) * 0.5}px,${(y - cy) * 0.5 - 12}px) scale(1.1)`, opacity: 1, offset: 0.5 },
+              { transform: `translate(${x - cx}px,${y - cy}px) scale(.5)`, opacity: 0.9 },
+            ], { duration: 650, easing: "ease-out" });
+            setTimeout(() => h.remove(), 900);
+            a.onfinish = () => {
+              h.remove();
+              o.classList.remove("bump"); void o.offsetWidth; o.classList.add("bump");
+            };
+          }, 400 + k * 450 + i * 70);
+        });
+        tummy.classList.remove("gulp"); void tummy.offsetWidth; tummy.classList.add("gulp");
+      }, 7600);
 
       function heart(from) {
         if (!open || !from.isConnected) return;
@@ -518,6 +559,10 @@
   setupContact();
   setupFriend();
   setupZoom();
+  // Bestill-knappen i toppen: virker også når adressen allerede er #order
+  $(".header-order")?.addEventListener("click", (e) => {
+    if (location.hash === "#order") { e.preventDefault(); route(); }
+  });
   window.addEventListener("hashchange", route);
   route();
 })();
