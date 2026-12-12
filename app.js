@@ -68,12 +68,13 @@
     const pkgs = [
       { n: 1, title: "1 glass", sub: "Smaksprøve eller startkultur", price: `${CFG.SMALL_PRICE} kr` },
       { n: 7, title: "7 glass", sub: "Ett glass om dagen i en uke", price: per },
-      { n: 28, title: "28 glass", sub: "Til flere, eller til å fryse", price: per },
+      { n: 28, title: "28 glass", sub: "Ett glass om dagen i 4 uker, slik Dr. William Davis anbefaler", price: per, rec: true },
     ];
     box.innerHTML =
       `<fieldset class="pkg-choice"><legend>Velg pakke</legend>` +
       pkgs.map((k) => `
-        <label class="pkg">
+        <label class="pkg${k.rec ? " pkg-rec" : ""}">
+          ${k.rec ? `<span class="pkg-badge">★ Anbefalt</span>` : ""}
           <input type="radio" name="pkg" value="${k.n}"${k.n === 7 ? " checked" : ""}>
           <strong>${k.title}</strong>
           <span class="pkg-sub">${k.sub}</span>
