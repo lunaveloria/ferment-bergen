@@ -126,7 +126,6 @@ function handleOrder_(d) {
     (fee ? `Levering i Bergen: ${fee} kr\n` : "") +
     `Totalt: ${total} kr (betales ikke på nettsiden)\n` +
     (delivery === "delivery" ? `Levering til: ${address}, ${postcode}\n` : "Henting\n") +
-    (d.when ? `Ønsket tid: ${clean_(d.when, 80)}\n` : "") +
     (d.message ? `Melding: ${clean_(d.message, 600)}\n` : "");
 
   MailApp.sendEmail({
