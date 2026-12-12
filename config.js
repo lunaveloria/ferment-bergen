@@ -1,7 +1,7 @@
 // Site settings. Edit these values. Don't put secrets here: this file is public.
 window.SITE_CONFIG = {
   // Paste your Apps Script web app URL here after deploying (ends in /exec).
-  APPS_SCRIPT_URL: "",
+  APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbws1d3IdlgmB0-obExWAK8Ge6_d0EM_M3jrovwAIOciHBI2QTglghVQME3uPpYseyoV/exec",
 
   // Shown in the footer "Contact" link. Leave empty to hide it.
   CONTACT_EMAIL: "",
