@@ -332,6 +332,44 @@
       setTimeout(() => m.remove(), 1800);
     }
 
+    let parading = false;
+    function parade() {
+      if (parading) return;
+      parading = true;
+      setTimeout(() => (parading = false), 6500);
+      toast("Paradetid! 🎉 Du fant de små vennene.");
+      if (!calm) for (let i = 0; i < 12; i++) setTimeout(() => {
+        const m = mark.cloneNode(true);
+        m.setAttribute("class", "friend-parade");
+        m.style.bottom = (8 + Math.random() * 40).toFixed(0) + "px";
+        document.body.appendChild(m);
+        setTimeout(() => m.remove(), 6000);
+      }, i * 280);
+    }
+
+    // Gjemt venn som titter fram nederst på siden: klikk for parade
+    const foot = $(".site-footer");
+    if (foot) {
+      const peek = document.createElement("button");
+      peek.type = "button";
+      peek.className = "friend-peek";
+      peek.setAttribute("aria-label", "Hemmelig parade");
+      peek.title = "Hei!";
+      peek.appendChild(mark.cloneNode(true)).setAttribute("class", "");
+      foot.appendChild(peek);
+      peek.addEventListener("click", parade);
+    }
+
+    // Hold inne logoen i ett sekund (virker også på mobil)
+    let holdTimer;
+    const brand = mark.closest(".brand");
+    const startHold = () => { holdTimer = setTimeout(() => { holdTimer = "done"; parade(); }, 900); };
+    const endHold = () => { if (holdTimer !== "done") clearTimeout(holdTimer); };
+    brand.addEventListener("pointerdown", startHold);
+    brand.addEventListener("pointerup", endHold);
+    brand.addEventListener("pointerleave", endHold);
+    brand.addEventListener("contextmenu", (e) => { if (holdTimer === "done") e.preventDefault(); });
+
     // 1) Blunker av og til
     if (!calm) (function blink() {
       setTimeout(() => { play("blink", 220); blink(); }, 3500 + Math.random() * 5000);
@@ -363,20 +401,13 @@
       keys = keys.concat(e.key).slice(-10);
       if (keys.join(",") === KONAMI) {
         keys = [];
-        toast("Paradetid! 🎉");
-        if (!calm) for (let i = 0; i < 12; i++) setTimeout(() => {
-          const m = mark.cloneNode(true);
-          m.setAttribute("class", "friend-parade");
-          m.style.bottom = (8 + Math.random() * 40).toFixed(0) + "px";
-          document.body.appendChild(m);
-          setTimeout(() => m.remove(), 6000);
-        }, i * 280);
+        parade();
       }
     });
 
     // 5) Hilsen til de nysgjerrige i utviklerverktøyet
     console.log("%c🦠 Hei! Du fant en av Små Venner.", "font-size:14px;color:#3f6b52;font-weight:bold");
-    console.log("Hint: klikk på meg fem ganger, skriv «reuteri», eller prøv ↑↑↓↓←→←→BA.");
+    console.log("Hint: klikk på meg fem ganger, hold meg inne, skriv «reuteri», se etter meg nederst på siden, eller prøv ↑↑↓↓←→←→BA.");
   }
 
   // ---------- Start ----------
