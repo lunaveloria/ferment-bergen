@@ -141,7 +141,7 @@ function handleOrder_(d) {
       to: email,
       name: BRAND,
       subject: `${BRAND}: vi har mottatt bestillingen din`,
-      body: `Hei ${name}!\n\nTakk for bestillingen!\n\nAkkurat nå venter jeg på flere glass og yoghurtmaskiner, og jeg må vente til de kommer før jeg kan ta imot bestillinger. Foreløpig har jeg bare 14 glass, og det holder akkurat til meg selv og litt smaksprøver til venner. Jeg har bestilt 40 nye glass (8 × 5) og én maskin til.\n\nJeg tar kontakt så snart alt er på plass for å avtale tid og betaling.\n\n${summary}\nHilsen ${BRAND}`,
+      body: `Hei ${name}!\n\nTakk for bestillingen! Jeg venter på flere glass og en ny yoghurtmaskin, og tar kontakt så snart de er på plass.\n\n${summary}\nHilsen ${BRAND}`,
     });
   }
   return json_({ ok: true });
