@@ -114,6 +114,7 @@ window.SITE_CONTENT = {
     // { id: "dQw4w9WgXcQ", title: "Dr. X om L. reuteri", speaker: "Dr. X, gastroenterolog" },
     videos: [
       { id: "S3siG27EoYM", title: "The Unique Probiotic Effects of L. reuteri", speaker: "William Davis, MD", channel: "https://www.youtube.com/@WilliamDavisMD" },
+      { id: "8Bp2pMojNZo", title: "Intervju med Dr. William Davis", speaker: "Jesse Chappus (podkast)", channel: "https://www.youtube.com/@JesseChappus" },
     ],
   },
 };
