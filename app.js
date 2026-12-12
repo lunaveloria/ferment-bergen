@@ -442,10 +442,19 @@
       peek.type = "button";
       peek.className = "friend-peek";
       peek.setAttribute("aria-label", "Hemmelig parade");
-      peek.title = "Hei!";
       peek.appendChild(mark.cloneNode(true)).setAttribute("class", "");
+      const bubble = document.createElement("span");
+      bubble.className = "friend-bubble";
+      bubble.setAttribute("aria-hidden", "true");
+      bubble.textContent = "Hei!";
+      peek.appendChild(bubble);
       foot.appendChild(peek);
-      peek.addEventListener("click", parade);
+      peek.addEventListener("click", () => {
+        peek.classList.add("say");
+        clearTimeout(peek._say);
+        peek._say = setTimeout(() => peek.classList.remove("say"), 1800);
+        parade();
+      });
     }
 
     // Hold inne logoen i ett sekund (virker også på mobil)
