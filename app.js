@@ -110,7 +110,7 @@
         `<div class="r-row r-withpant"><span>Totalt med pant</span><span>${kr(total + pant + fee)}</span></div>` +
         `</div>` +
         (bulk ? "" : `<p class="r-tip">💡 Bestill ${CFG.BULK_MIN - count} glass til, så blir prisen betydelig lavere per glass.</p>`) +
-        (count > 14 ? `<p class="r-tip r-warn">⏳ Yoghurten holder seg i ca. 14 dager. Det kan ta 1–3 dager før du får den levert, så jeg anbefaler å bestille for maks 10 dager om gangen.</p>` : "");
+        (count > 7 ? `<p class="r-tip r-warn">⏳ Yoghurten holder seg i ca. 7–10 dager, så unngå å bestille for mer enn 1 uke om gangen.</p>` : "");
     }
     form.addEventListener("click", (e) => {
       const b = e.target.closest(".qty-btn");
