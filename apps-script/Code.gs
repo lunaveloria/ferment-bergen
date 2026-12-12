@@ -136,11 +136,29 @@ function handleOrder_(d) {
   });
 
   if (SEND_CUSTOMER_CONFIRMATION) {
+    const itemsText = priced.map((x) => `${x.qty} × ${PRODUCTS[x.id]}`).join(", ");
+    const customerBody =
+      `Hei ${name},\n` +
+      `Takk for bestillingen.\n\n` +
+      `Jeg venter på flere glass og en ny yoghurtmaskin.\n` +
+      `Du står nå i kø og jeg tar kontakt for betaling så snart utstyret er på plass.\n\n` +
+      `---\n` +
+      (d.message ? `Melding: ${clean_(d.message, 600)}\n` : "") +
+      (delivery === "delivery"
+        ? `Leveres til ${address}, ${postcode}: ${itemsText}\n\n`
+        : `Hentes ved Mulen Snuplass: ${itemsText}\n\n`) +
+      `Pris:\n` +
+      priced.map((x) => `${x.qty} × ${PRODUCTS[x.id]} à ${x.each} kr\n`).join("") +
+      `Pant: ${qty} × ${DEPOSIT} kr = ${pant} kr (tilbakebetales når glassene leveres)\n` +
+      (fee ? `Levering i Bergen: ${fee} kr\n` : "") +
+      `Totalt: ${total} kr\n` +
+      `---\n\n` +
+      `Hilsen Luna fra ${BRAND}`;
     MailApp.sendEmail({
       to: email,
       name: BRAND,
       subject: `${BRAND}: vi har mottatt bestillingen din`,
-      body: `Hei ${name}!\n\nTakk for bestillingen! Jeg venter på flere glass og en ny yoghurtmaskin. Du står nå i kø og jeg tar kontakt for betaling så snart de er på plass.\n\n${summary}\nHilsen ${BRAND}`,
+      body: customerBody,
     });
   }
   return json_({ ok: true });
