@@ -122,7 +122,7 @@ function handleOrder_(d) {
 
   const summary =
     priced.map((x) => `${x.qty} × ${PRODUCTS[x.id]} à ${x.each} kr\n`).join("") +
-    `Pant: ${qty} × ${DEPOSIT} kr = ${pant} kr (tilbake når glassene leveres)\n` +
+    `Pant: ${qty} × ${DEPOSIT} kr = ${pant} kr (tilbakebetales når glassene leveres)\n` +
     (fee ? `Levering i Bergen: ${fee} kr\n` : "") +
     `Totalt: ${total} kr (betales ikke på nettsiden)\n` +
     (delivery === "delivery" ? `Levering til: ${address}, ${postcode}\n` : "Henting\n") +
