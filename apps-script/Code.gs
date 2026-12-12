@@ -12,6 +12,7 @@
 const NOTIFY_EMAIL = "";          // where order emails go; empty = the Google account that owns the script
 const SEND_CUSTOMER_CONFIRMATION = true;
 const BRAND = "Små Venner";
+const SITE_URL = "https://lunaveloria.github.io/ferment-bergen/";   // change when the domain is ready
 const POSTCODE_MIN = 5003;        // keep in sync with config.js
 const POSTCODE_MAX = 5299;
 const PRODUCTS = {                // keep ids in sync with config.js
@@ -141,7 +142,8 @@ function handleOrder_(d) {
       to: email,
       name: BRAND,
       subject: `${BRAND}: vi har mottatt bestillingen din`,
-      body: `Hei ${name}!\n\nTakk for bestillingen! Jeg tar kontakt snart for å avtale tid og betaling.\n\n${summary}\nHilsen ${BRAND}`,
+      body: `Hei ${name}!\n\nTakk for bestillingen! Jeg tar kontakt snart for å avtale tid og betaling.\n\n${summary}\n` +
+        `Før du begynner: se gjerne videoen om bieffekter her:\n${SITE_URL}#reuteri/science/bieffekter\n\nHilsen ${BRAND}`,
     });
   }
   return json_({ ok: true });
