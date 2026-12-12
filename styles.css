@@ -270,3 +270,4 @@ body.no-scroll { overflow: hidden; }
 #order, #reviews { scroll-margin-top: 76px; }
 .pickup-note { margin: -4px 0 0; font-size: .95rem; }
 .pickup-note[hidden] { display: none; }
+.submit-note { margin: 16px 0 14px; }
