@@ -109,7 +109,7 @@
         `<div class="r-row"><span>+ Pant<small>${count} × ${CFG.DEPOSIT} kr (dette får du tilbake)</small></span><span>${kr(pant)}</span></div>` +
         `<div class="r-row r-withpant"><span>Totalt med pant</span><span>${kr(total + pant + fee)}</span></div>` +
         `</div>` +
-        (bulk ? "" : `<p class="r-tip">💡 Bestill ${CFG.BULK_MIN - count} glass til, så blir prisen betydelig lavere per glass.</p>`) +
+        (bulk ? "" : `<p class="r-tip">💡 Bestill ${CFG.BULK_MIN - count} glass til for pakkepris.</p>`) +
         (count > 14 ? `<p class="r-tip r-warn">⏳ Yoghurten holder seg i ca. 2 uker, så unngå å bestille for mer enn 2 uker om gangen.</p>` : "");
     }
     form.addEventListener("click", (e) => {
