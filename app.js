@@ -309,6 +309,7 @@
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     function toast(text) {
+      document.querySelectorAll(".friend-toast").forEach((o) => o.remove());
       const t = document.createElement("div");
       t.className = "friend-toast";
       t.textContent = text;
