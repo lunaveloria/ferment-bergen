@@ -570,6 +570,17 @@
   setupContact();
   setupFriend();
   setupZoom();
+
+  // Faner i matinformasjonen
+  const fiTabs = document.querySelectorAll(".fi-tabs [role=tab]");
+  fiTabs.forEach((tab) => tab.addEventListener("click", () => {
+    fiTabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute("aria-selected", on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+  }));
   // Bestill-knappen i toppen: virker også når adressen allerede er #order
   $(".header-order")?.addEventListener("click", (e) => {
     if (location.hash === "#order") { e.preventDefault(); route(); }
