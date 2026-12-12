@@ -244,11 +244,11 @@ a { color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .brand-mark.blink .eyes, .brand-mark.giggle, .brand-mark.hop { animation: none; } }
 .friend-peek { position: absolute; right: 4px; bottom: -28px; background: none; border: 0; padding: 14px; cursor: pointer; transform: rotate(-8deg); transition: bottom .25s ease, transform .25s ease; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .friend-peek svg { display: block; width: 40px; height: 28px; }
-.friend-peek:hover, .friend-peek:focus-visible { bottom: -10px; transform: rotate(4deg); }
+.friend-peek:hover, .friend-peek:focus-visible, .friend-peek.say { bottom: -10px; transform: rotate(4deg); }
 .friend-bubble { position: absolute; right: 100%; top: 6px; margin-right: -6px; background: #fff; color: var(--ink, #222); font: 600 .9rem/1 system-ui, sans-serif; padding: 7px 10px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.15); white-space: nowrap; opacity: 0; transform: scale(.6) translateX(6px); transform-origin: right center; transition: opacity .2s ease, transform .2s ease; pointer-events: none; }
 .friend-bubble::after { content: ""; position: absolute; right: -6px; top: 50%; margin-top: -5px; border: 5px solid transparent; border-left: 7px solid #fff; border-right: 0; }
 .friend-peek:hover .friend-bubble, .friend-peek:focus-visible .friend-bubble, .friend-peek.say .friend-bubble { opacity: 1; transform: none; }
-@media (hover: none) { .friend-peek { bottom: -18px; } .friend-peek:hover { bottom: -10px; } }
+@media (hover: none) { .friend-peek { bottom: -18px; } .friend-peek:hover, .friend-peek.say { bottom: -10px; } }
 .friend-trigger { cursor: pointer; }
 .friend-tummy { position: fixed; left: 50%; bottom: 120px; margin-left: -36px; z-index: 999; pointer-events: none; animation: friend-tummy-in .4s ease-out; transition: opacity .5s; }
 .friend-tummy svg { display: block; }
