@@ -65,7 +65,7 @@
       .map((p, i) => `
         <div class="product">
           <strong>${esc(p.name)}</strong>
-          <div class="price">${esc(p.price)} kr <span class="per">per glass (180 ml)</span></div>
+          <div class="price">${esc(p.price)} kr <span class="per">per glass (ca. 1,6 dl)</span></div>
           ${p.note ? `<div class="small muted">${esc(p.note)}</div>` : ""}
           <div class="qty-control">
             <button type="button" class="qty-btn" data-step="-1" data-for="qty_${esc(p.id)}" aria-label="Ett glass færre">−</button>
