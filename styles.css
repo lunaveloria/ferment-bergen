@@ -91,6 +91,8 @@ a { color: var(--accent); }
 .r-pant { margin-top: 8px; font-size: .875rem; color: var(--muted); }
 .r-pant .r-row { padding: 4px 0; }
 .r-withpant { border-bottom: 0; }
+.r-pant .r-pantrow { border-bottom: 0; padding-bottom: 0; }
+.r-back { margin: 2px 0 6px; padding-bottom: 6px; border-bottom: 1px dashed var(--line); text-align: right; color: var(--accent); font-weight: 600; font-size: .85rem; }
 .r-tip { margin: 10px 0 0; padding: 8px 12px; background: var(--accent-soft); border-radius: 8px; font-size: .875rem; }
 .r-warn { background: #fdf0d5; color: #6b4a10; }
 
