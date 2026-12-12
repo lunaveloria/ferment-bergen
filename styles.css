@@ -88,6 +88,7 @@ a { color: var(--accent); }
 .r-pant .r-row { padding: 4px 0; }
 .r-withpant { border-bottom: 0; }
 .r-tip { margin: 10px 0 0; padding: 8px 12px; background: var(--accent-soft); border-radius: 8px; font-size: .875rem; }
+.r-warn { background: #fdf0d5; color: #6b4a10; }
 
 /* Forms */
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; margin-bottom: 18px; }
