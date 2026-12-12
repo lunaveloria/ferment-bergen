@@ -355,7 +355,7 @@
     const KONAMI = "ArrowUp,ArrowUp,ArrowDown,ArrowDown,ArrowLeft,ArrowRight,ArrowLeft,ArrowRight,b,a";
     let keys = [];
     document.addEventListener("keydown", (e) => {
-      if (e.target.closest("input, textarea, select")) return;
+      if (e.target.closest && e.target.closest("input, textarea, select")) return;
       typed = (typed + (e.key.length === 1 ? e.key.toLowerCase() : "")).slice(-7);
       if (typed === "reuteri") { typed = ""; play("hop", 900); toast("Hei, venn! 👋 Du kjenner meg visst."); }
       // 4) Konami-koden: en parade av små venner
