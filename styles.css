@@ -29,6 +29,12 @@ a { color: var(--accent); }
 [hidden] { display: none !important; }
 
 /* Header + species tabs */
+.queue-banner { position: relative; background: #fdf1d6; border-bottom: 1px solid #ecd9a6; color: #5c4510; font-size: .9rem; text-align: center; padding: 8px 44px; }
+.queue-banner p { margin: 0; }
+.queue-banner a { color: inherit; font-weight: 700; white-space: nowrap; }
+.queue-close { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border: 0; background: none; color: inherit; font-size: 1rem; cursor: pointer; border-radius: 50%; }
+.queue-close:hover, .queue-close:focus-visible { background: rgba(0,0,0,.06); }
+.queue-banner.hidden { display: none; }
 .site-header { background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
 .header-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--ink); text-decoration: none; }

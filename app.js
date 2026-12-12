@@ -592,6 +592,16 @@
   setupFriend();
   setupZoom();
 
+  // Banner om ventekø: kan lukkes, og husker det i denne nettleseren
+  const qb = document.querySelector(".queue-banner");
+  if (qb) {
+    try { if (localStorage.getItem("queueBannerClosed") === "1") qb.classList.add("hidden"); } catch (e) {}
+    qb.querySelector(".queue-close").addEventListener("click", () => {
+      qb.classList.add("hidden");
+      try { localStorage.setItem("queueBannerClosed", "1"); } catch (e) {}
+    });
+  }
+
   // Faner i matinformasjonen
   const fiTabs = document.querySelectorAll(".fi-tabs [role=tab]");
   fiTabs.forEach((tab) => tab.addEventListener("click", () => {
