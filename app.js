@@ -308,15 +308,6 @@
     if (!mark) return;
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    function toast(text) {
-      document.querySelectorAll(".friend-toast").forEach((o) => o.remove());
-      const t = document.createElement("div");
-      t.className = "friend-toast";
-      t.textContent = text;
-      document.body.appendChild(t);
-      setTimeout(() => t.classList.add("out"), 2600);
-      setTimeout(() => t.remove(), 3200);
-    }
     function play(cls, ms) {
       mark.classList.remove(cls); void mark.getBoundingClientRect(); mark.classList.add(cls);
       setTimeout(() => mark.classList.remove(cls), ms);
@@ -337,7 +328,6 @@
       if (parading) return;
       parading = true;
       setTimeout(() => (parading = false), 6500);
-      toast("Paradetid! 🎉 Du fant de små vennene.");
       if (!calm) for (let i = 0; i < 12; i++) setTimeout(() => {
         const m = mark.cloneNode(true);
         m.setAttribute("class", "friend-parade");
@@ -370,6 +360,28 @@
     brand.addEventListener("pointerleave", endHold);
     brand.addEventListener("contextmenu", (e) => { if (holdTimer === "done") e.preventDefault(); });
 
+    // Hopp og snurr: flere måter å snuble over det på
+    let hopping = false;
+    function hop() {
+      if (hopping) return;
+      hopping = true;
+      play("hop", 900);
+      setTimeout(() => (hopping = false), 950);
+    }
+    // a) Klikk på det latinske navnet øverst
+    $(".eyebrow").forEach((el) => {
+      el.classList.add("friend-trigger");
+      el.addEventListener("click", hop);
+    });
+    // b) Dobbeltklikk eller dobbelttrykk på logoen
+    mark.closest(".brand").addEventListener("dblclick", (e) => { e.preventDefault(); hop(); });
+    // c) Velkommen tilbake: scroller du langt ned og så tilbake til toppen
+    let wentDown = false;
+    window.addEventListener("scroll", () => {
+      if (scrollY > 1200) wentDown = true;
+      else if (wentDown && scrollY < 40) { wentDown = false; hop(); }
+    }, { passive: true });
+
     // 1) Blunker av og til
     if (!calm) (function blink() {
       setTimeout(() => { play("blink", 220); blink(); }, 3500 + Math.random() * 5000);
@@ -385,7 +397,6 @@
         clicks = [];
         const r = mark.getBoundingClientRect();
         if (!calm) for (let i = 0; i < 8; i++) setTimeout(() => mini(r.left, r.top), i * 90);
-        toast("Celledeling! 🦠 Vi dobler oss omtrent hver tredje time.");
       }
     });
 
@@ -396,7 +407,7 @@
     document.addEventListener("keydown", (e) => {
       if (e.target.closest && e.target.closest("input, textarea, select")) return;
       typed = (typed + (e.key.length === 1 ? e.key.toLowerCase() : "")).slice(-7);
-      if (typed === "reuteri") { typed = ""; play("hop", 900); toast("Hei, venn! 👋 Du kjenner meg visst."); }
+      if (typed === "reuteri") { typed = ""; hop(); }
       // 4) Konami-koden: en parade av små venner
       keys = keys.concat(e.key).slice(-10);
       if (keys.join(",") === KONAMI) {

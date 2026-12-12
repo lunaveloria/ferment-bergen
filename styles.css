@@ -236,9 +236,8 @@ a { color: var(--accent); }
 @keyframes friend-fly { 0% { transform: scale(.4); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(.8); opacity: 0; } }
 .friend-parade { position: fixed; left: -60px; z-index: 999; pointer-events: none; animation: friend-walk 5.5s linear forwards; }
 @keyframes friend-walk { 0% { transform: translateX(0) rotate(-6deg); } 25% { transform: translateX(25vw) translateY(-6px) rotate(6deg); } 50% { transform: translateX(50vw) rotate(-6deg); } 75% { transform: translateX(75vw) translateY(-6px) rotate(6deg); } 100% { transform: translateX(calc(100vw + 120px)) rotate(-6deg); } }
-.friend-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink, #222); color: #fff; padding: 10px 16px; border-radius: 999px; font-size: .9rem; z-index: 1000; box-shadow: 0 6px 20px rgba(0,0,0,.18); transition: opacity .5s; max-width: calc(100vw - 32px); text-align: center; }
-.friend-toast.out { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .brand-mark.blink .eyes, .brand-mark.giggle, .brand-mark.hop { animation: none; } }
 .friend-peek { position: absolute; right: 18px; bottom: -14px; background: none; border: 0; padding: 0; cursor: pointer; transform: rotate(-8deg); transition: bottom .25s ease, transform .25s ease; }
 .friend-peek svg { display: block; width: 40px; height: 28px; }
 .friend-peek:hover, .friend-peek:focus-visible { bottom: 4px; transform: rotate(4deg); }
+.friend-trigger { cursor: pointer; }
