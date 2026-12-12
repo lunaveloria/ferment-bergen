@@ -329,23 +329,35 @@
     function parade() {
       if (parading) return;
       parading = true;
-      setTimeout(() => (parading = false), 6500);
+      setTimeout(() => (parading = false), 10000);
       if (calm) return;
       // En glad magesekk som tar imot hjertene
       const tummy = document.createElement("div");
       tummy.className = "friend-tummy";
       tummy.innerHTML = `<svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true">
         <path d="M22 2h8v12c0 4 3 6 7 5c9-3 23 1 23 17c0 16-14 26-30 26C14 62 4 52 4 40c0-10 6-15 12-18c4-2 6-4 6-8z" fill="#f7b3c2" stroke="#d9768c" stroke-width="2.2" stroke-linejoin="round"/>
-        <circle cx="26" cy="38" r="2.6" fill="#1f2a24"/><circle cx="40" cy="38" r="2.6" fill="#1f2a24"/>
-        <circle cx="26.9" cy="37.1" r=".9" fill="#fff"/><circle cx="40.9" cy="37.1" r=".9" fill="#fff"/>
-        <path d="M29 44q4 4 8 0" stroke="#1f2a24" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <g class="ok">
+          <circle cx="26" cy="38" r="2.6" fill="#1f2a24"/><circle cx="40" cy="38" r="2.6" fill="#1f2a24"/>
+          <circle cx="26.9" cy="37.1" r=".9" fill="#fff"/><circle cx="40.9" cy="37.1" r=".9" fill="#fff"/>
+          <path d="M29.5 45h7" stroke="#1f2a24" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        </g>
+        <g class="joy">
+          <path d="M22.5 39q3.5-5 7 0M36.5 39q3.5-5 7 0" stroke="#1f2a24" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M26 43h14q0 9-7 9t-7-9z" fill="#1f2a24"/>
+          <path d="M29 49.5q4-3 8 0q-1 2.5-4 2.5t-4-2.5z" fill="#ef7f97"/>
+        </g>
         <circle cx="20" cy="44" r="2.6" fill="#ef7f97" opacity=".7"/><circle cx="46" cy="44" r="2.6" fill="#ef7f97" opacity=".7"/>
       </svg>`;
       document.body.appendChild(tummy);
-      setTimeout(() => tummy.classList.add("out"), 6600);
-      setTimeout(() => tummy.remove(), 7200);
+      // Siste bakterie er ute av skjermen etter ca. 9 s. Ingen nye hjerter etter 7,6 s,
+      // så alle rekker fram før magesekken forsvinner.
+      let open = true;
+      setTimeout(() => (open = false), 7600);
+      setTimeout(() => tummy.classList.add("out"), 9200);
+      setTimeout(() => tummy.remove(), 9800);
 
       function heart(from) {
+        if (!open || !from.isConnected) return;
         const r = from.getBoundingClientRect();
         if (r.right < 0 || r.left > innerWidth) return;
         const t = tummy.getBoundingClientRect();
@@ -362,8 +374,10 @@
           { transform: `translate(${dx * 0.3}px,${dy * 0.5 - 30}px) scale(1.1)`, opacity: 1, offset: 0.35 },
           { transform: `translate(${dx}px,${dy}px) scale(.4)`, opacity: 0.9 },
         ], { duration: 1300, easing: "ease-in-out" });
+        setTimeout(() => h.remove(), 1500); // sikkerhetsnett: ingen hjerter blir liggende igjen
         a.onfinish = () => {
           h.remove();
+          tummy.classList.add("happy");
           tummy.classList.remove("gulp"); void tummy.offsetWidth; tummy.classList.add("gulp");
         };
       }

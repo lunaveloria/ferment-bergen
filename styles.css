@@ -255,3 +255,6 @@ a { color: var(--accent); }
 @keyframes lightbox-in { from { opacity: 0; } to { opacity: 1; } }
 body.no-scroll { overflow: hidden; }
 .zoom-link { cursor: zoom-in; }
+.friend-tummy .joy { display: none; }
+.friend-tummy.happy .ok { display: none; }
+.friend-tummy.happy .joy { display: inline; }
