@@ -75,7 +75,7 @@
       pkgs.map((k) => `
         <label class="pkg${k.rec ? " pkg-rec" : ""}">
           ${k.rec ? `<span class="pkg-badge">★ Anbefalt</span>` : ""}
-          <input type="radio" name="pkg" value="${k.n}"${k.n === 7 ? " checked" : ""}>
+          <input type="radio" name="pkg" value="${k.n}"${k.n === 28 ? " checked" : ""}>
           <strong>${k.title}</strong>
           <span class="pkg-sub">${k.sub}</span>
           <span class="pkg-price">${k.price}</span>
