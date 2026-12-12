@@ -330,12 +330,51 @@
       if (parading) return;
       parading = true;
       setTimeout(() => (parading = false), 6500);
-      if (!calm) for (let i = 0; i < 12; i++) setTimeout(() => {
+      if (calm) return;
+      // En glad magesekk som tar imot hjertene
+      const tummy = document.createElement("div");
+      tummy.className = "friend-tummy";
+      tummy.innerHTML = `<svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true">
+        <path d="M22 2h8v12c0 4 3 6 7 5c9-3 23 1 23 17c0 16-14 26-30 26C14 62 4 52 4 40c0-10 6-15 12-18c4-2 6-4 6-8z" fill="#f7b3c2" stroke="#d9768c" stroke-width="2.2" stroke-linejoin="round"/>
+        <circle cx="26" cy="38" r="2.6" fill="#1f2a24"/><circle cx="40" cy="38" r="2.6" fill="#1f2a24"/>
+        <circle cx="26.9" cy="37.1" r=".9" fill="#fff"/><circle cx="40.9" cy="37.1" r=".9" fill="#fff"/>
+        <path d="M29 44q4 4 8 0" stroke="#1f2a24" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <circle cx="20" cy="44" r="2.6" fill="#ef7f97" opacity=".7"/><circle cx="46" cy="44" r="2.6" fill="#ef7f97" opacity=".7"/>
+      </svg>`;
+      document.body.appendChild(tummy);
+      setTimeout(() => tummy.classList.add("out"), 6600);
+      setTimeout(() => tummy.remove(), 7200);
+
+      function heart(from) {
+        const r = from.getBoundingClientRect();
+        if (r.right < 0 || r.left > innerWidth) return;
+        const t = tummy.getBoundingClientRect();
+        const h = document.createElement("span");
+        h.className = "friend-heart";
+        h.textContent = "❤";
+        h.style.left = r.left + r.width / 2 - 8 + "px";
+        h.style.top = r.top - 6 + "px";
+        document.body.appendChild(h);
+        const dx = t.left + t.width / 2 - (r.left + r.width / 2);
+        const dy = t.top + t.height * 0.6 - r.top;
+        const a = h.animate([
+          { transform: "translate(0,0) scale(.6)", opacity: 0 },
+          { transform: `translate(${dx * 0.3}px,${dy * 0.5 - 30}px) scale(1.1)`, opacity: 1, offset: 0.35 },
+          { transform: `translate(${dx}px,${dy}px) scale(.4)`, opacity: 0.9 },
+        ], { duration: 1300, easing: "ease-in-out" });
+        a.onfinish = () => {
+          h.remove();
+          tummy.classList.remove("gulp"); void tummy.offsetWidth; tummy.classList.add("gulp");
+        };
+      }
+
+      for (let i = 0; i < 12; i++) setTimeout(() => {
         const m = mark.cloneNode(true);
         m.setAttribute("class", "friend-parade");
         m.style.bottom = (8 + Math.random() * 40).toFixed(0) + "px";
         document.body.appendChild(m);
-        setTimeout(() => m.remove(), 6000);
+        const beat = setInterval(() => heart(m), 700 + Math.random() * 500);
+        setTimeout(() => { clearInterval(beat); m.remove(); }, 6000);
       }, i * 280);
     }
 

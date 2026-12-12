@@ -242,3 +242,10 @@ a { color: var(--accent); }
 .friend-peek svg { display: block; width: 40px; height: 28px; }
 .friend-peek:hover, .friend-peek:focus-visible { bottom: 4px; transform: rotate(4deg); }
 .friend-trigger { cursor: pointer; }
+.friend-tummy { position: fixed; left: 50%; bottom: 120px; margin-left: -36px; z-index: 999; pointer-events: none; animation: friend-tummy-in .4s ease-out; transition: opacity .5s; }
+.friend-tummy svg { display: block; }
+.friend-tummy.out { opacity: 0; }
+.friend-tummy.gulp { animation: friend-gulp .3s ease-out; }
+@keyframes friend-tummy-in { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes friend-gulp { 40% { transform: scale(1.15, .92); } 100% { transform: scale(1); } }
+.friend-heart { position: fixed; z-index: 1000; pointer-events: none; color: #e0283c; font-size: 16px; line-height: 1; }
