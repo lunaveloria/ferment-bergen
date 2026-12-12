@@ -386,17 +386,17 @@
         const cx = t.left + t.width / 2, cy = t.top + t.height / 2;
         // Plassering i forhold til magen, omtrent som i et menneske (sett forfra)
         const ORGANS = [
-          { e: "🧠", x: 0, y: -1.4 },
-          { e: "👀", x: 0, y: -1.1 },
-          { e: "🦷", x: 0, y: -0.8 },
-          { e: "🫁", x: -0.55, y: -0.5 },
-          { e: "🫀", x: 0.55, y: -0.5 },
-          { e: "💪", x: -1.05, y: -0.1, flip: true },
-          { e: "💪", x: 1.05, y: -0.1 },
-          { e: "🦴", x: -0.4, y: 0.95 },
-          { e: "🦵", x: 0.4, y: 0.95 },
+          { e: "🧠", x: 0, y: -1.85 },
+          { e: "👀", x: 0, y: -1.5 },
+          { e: "🦷", x: 0, y: -1.15 },
+          { e: "🫁", x: -0.6, y: -0.65 },
+          { e: "🫀", x: 0.6, y: -0.65 },
+          { e: "💪", x: -1.15, y: -0.2, flip: true },
+          { e: "💪", x: 1.15, y: -0.2 },
+          { e: "🦴", x: -0.45, y: 1 },
+          { e: "🦵", x: 0.45, y: 1 },
         ];
-        const R = Math.min(115, innerWidth / 2 - 40, (innerHeight - 60) / 2.6);
+        const R = Math.min(105, (innerWidth / 2 - 30) / 1.15, (innerHeight - 160) / 1.85);
         ORGANS.forEach((org, i) => {
           const x = cx + org.x * R, y = cy + org.y * R;
           const o = document.createElement("span");
