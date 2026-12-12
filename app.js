@@ -339,7 +339,7 @@
         <g class="ok">
           <circle cx="26" cy="38" r="2.6" fill="#1f2a24"/><circle cx="40" cy="38" r="2.6" fill="#1f2a24"/>
           <circle cx="26.9" cy="37.1" r=".9" fill="#fff"/><circle cx="40.9" cy="37.1" r=".9" fill="#fff"/>
-          <path d="M29.5 45h7" stroke="#1f2a24" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <path d="M29 44q4 3.5 8 0" stroke="#1f2a24" stroke-width="1.8" fill="none" stroke-linecap="round"/>
         </g>
         <g class="joy">
           <path d="M22.5 39q3.5-5 7 0M36.5 39q3.5-5 7 0" stroke="#1f2a24" stroke-width="2" fill="none" stroke-linecap="round"/>
