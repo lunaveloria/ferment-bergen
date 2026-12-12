@@ -300,7 +300,8 @@ body.no-scroll { overflow: hidden; }
 .friend-tummy.happy .ok { display: none; }
 .friend-tummy.happy .joy { display: inline; }
 .friend-organ { position: fixed; z-index: 999; pointer-events: none; width: 40px; height: 40px; animation: friend-organ-in .35s ease-out both; transition: opacity .5s; }
-.friend-organ svg { display: block; overflow: visible; }
+.friend-organ svg { display: block; overflow: visible; animation: friend-organ-float var(--float, 1.6s) ease-in-out var(--fdelay, 0s) infinite alternate; }
+@keyframes friend-organ-float { from { transform: translate(0, 0); } to { transform: translate(2px, -4px); } }
 .friend-organ.out { opacity: 0; }
 .friend-organ .face-h { display: none; }
 .friend-organ.happy .face-n { display: none; }

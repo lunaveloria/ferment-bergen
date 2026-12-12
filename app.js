@@ -419,10 +419,16 @@
         ];
         const R = Math.min(105, (innerWidth / 2 - 30) / 1.1, (innerHeight - 170) / 1.95);
         ORGANS.forEach((org, i) => {
-          const x = cx + org.x * R, y = cy + org.y * R;
+          // Litt nærmere magen, og litt tilfeldig: ingen finale er helt lik
+          const jit = () => (Math.random() - 0.5) * 0.22;
+          const x = cx + (org.x * 0.82 + jit()) * R, y = cy + (org.y * 0.82 + jit()) * R;
           const o = document.createElement("span");
           o.className = "friend-organ";
           o.innerHTML = organSvg(org.k, org.flip);
+          o.style.rotate = (Math.random() * 30 - 15).toFixed(0) + "deg";
+          o.style.scale = (0.9 + Math.random() * 0.25).toFixed(2);
+          o.style.setProperty("--float", (1.2 + Math.random() * 0.8).toFixed(2) + "s");
+          o.style.setProperty("--fdelay", (-Math.random() * 2).toFixed(2) + "s");
           let got = 0;
           o.style.left = x - 20 + "px";
           o.style.top = y - 20 + "px";
