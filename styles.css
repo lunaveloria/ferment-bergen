@@ -41,7 +41,7 @@ a { color: var(--accent); }
 .header-right { display: flex; align-items: center; gap: 12px; }
 .header-order { padding: 8px 18px; text-decoration: none; border-radius: 999px; box-shadow: 0 2px 8px rgba(63,107,82,.25); }
 .header-order:hover { filter: brightness(1.08); }
-@media (max-width: 520px) { .species-soon { display: none; } .header-right { gap: 8px; } }
+@media (max-width: 520px) { .species-soon { display: none; } .header-row { flex-wrap: nowrap; gap: 8px; } .header-right { gap: 6px; } .species-tabs a { padding: 6px 10px; } .header-order { padding: 7px 14px; } .brand { white-space: nowrap; } }
 
 /* Species hero + page tabs */
 .species-hero { background: var(--accent-soft); padding: 40px 0 0; border-bottom: 1px solid var(--line); }
