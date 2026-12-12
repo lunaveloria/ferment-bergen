@@ -32,7 +32,8 @@ a { color: var(--accent); }
 .site-header { background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
 .header-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--ink); text-decoration: none; }
-.brand-mark { color: var(--accent); font-size: 1.3rem; }
+.brand-mark { display: block; flex: none; }
+.brand:hover .brand-mark { transform: rotate(-6deg); transition: transform .2s; }
 .species-tabs { display: flex; gap: 6px; align-items: center; }
 .species-tabs a { padding: 6px 14px; border-radius: 999px; text-decoration: none; color: var(--ink); border: 1px solid var(--line); font-style: italic; }
 .species-tabs a.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
