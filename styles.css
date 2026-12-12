@@ -223,3 +223,19 @@ a { color: var(--accent); }
 .tip-line { display: inline-block; max-width: 100%; box-sizing: border-box; background: var(--accent-soft); border-radius: 8px; padding: 6px 12px; margin: 14px 0 0; font-size: .9rem; }
 .zoom-link { display: block; cursor: zoom-in; }
 .zoom-link:hover img { opacity: .9; }
+
+/* ---- Små Venner: påskeegg ---- */
+.brand-mark .eyes { transform-box: fill-box; transform-origin: center; }
+.brand-mark.blink .eyes { animation: friend-blink .22s ease-in-out; }
+@keyframes friend-blink { 50% { transform: scaleY(.1); } }
+.brand-mark.giggle { animation: friend-giggle .4s ease-in-out; }
+@keyframes friend-giggle { 25% { transform: rotate(-14deg); } 75% { transform: rotate(10deg); } }
+.brand-mark.hop { animation: friend-hop .9s ease-in-out; }
+@keyframes friend-hop { 30% { transform: translateY(-10px) rotate(-20deg); } 60% { transform: translateY(0) rotate(360deg); } 80% { transform: translateY(-4px) rotate(360deg); } 100% { transform: rotate(360deg); } }
+.friend-mini { position: fixed; z-index: 999; pointer-events: none; animation: friend-fly 1.8s ease-out forwards; }
+@keyframes friend-fly { 0% { transform: scale(.4); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(.8); opacity: 0; } }
+.friend-parade { position: fixed; left: -60px; z-index: 999; pointer-events: none; animation: friend-walk 5.5s linear forwards; }
+@keyframes friend-walk { 0% { transform: translateX(0) rotate(-6deg); } 25% { transform: translateX(25vw) translateY(-6px) rotate(6deg); } 50% { transform: translateX(50vw) rotate(-6deg); } 75% { transform: translateX(75vw) translateY(-6px) rotate(6deg); } 100% { transform: translateX(calc(100vw + 120px)) rotate(-6deg); } }
+.friend-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink, #222); color: #fff; padding: 10px 16px; border-radius: 999px; font-size: .9rem; z-index: 1000; box-shadow: 0 6px 20px rgba(0,0,0,.18); transition: opacity .5s; max-width: calc(100vw - 32px); text-align: center; }
+.friend-toast.out { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .brand-mark.blink .eyes, .brand-mark.giggle, .brand-mark.hop { animation: none; } }

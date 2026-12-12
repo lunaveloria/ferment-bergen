@@ -302,6 +302,82 @@
     else $("#contact-wrap").hidden = true;
   }
 
+  // ---------- Små Venner: påskeegg ----------
+  function setupFriend() {
+    const mark = $(".brand-mark");
+    if (!mark) return;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function toast(text) {
+      const t = document.createElement("div");
+      t.className = "friend-toast";
+      t.textContent = text;
+      document.body.appendChild(t);
+      setTimeout(() => t.classList.add("out"), 2600);
+      setTimeout(() => t.remove(), 3200);
+    }
+    function play(cls, ms) {
+      mark.classList.remove(cls); void mark.getBoundingClientRect(); mark.classList.add(cls);
+      setTimeout(() => mark.classList.remove(cls), ms);
+    }
+    function mini(x, y) {
+      const m = mark.cloneNode(true);
+      m.classList.add("friend-mini");
+      m.style.left = x + "px"; m.style.top = y + "px";
+      m.style.setProperty("--dx", (Math.random() * 240 - 120).toFixed(0) + "px");
+      m.style.setProperty("--dy", (Math.random() * 160 + 40).toFixed(0) + "px");
+      m.style.setProperty("--rot", (Math.random() * 360 - 180).toFixed(0) + "deg");
+      document.body.appendChild(m);
+      setTimeout(() => m.remove(), 1800);
+    }
+
+    // 1) Blunker av og til
+    if (!calm) (function blink() {
+      setTimeout(() => { play("blink", 220); blink(); }, 3500 + Math.random() * 5000);
+    })();
+
+    // 2) Kitle: klikk 5 ganger raskt, så deler den seg (celledeling)
+    let clicks = [];
+    mark.closest(".brand").addEventListener("click", () => {
+      const now = Date.now();
+      clicks = clicks.filter((t) => now - t < 1500).concat(now);
+      play("giggle", 400);
+      if (clicks.length >= 5) {
+        clicks = [];
+        const r = mark.getBoundingClientRect();
+        if (!calm) for (let i = 0; i < 8; i++) setTimeout(() => mini(r.left, r.top), i * 90);
+        toast("Celledeling! 🦠 Vi dobler oss omtrent hver tredje time.");
+      }
+    });
+
+    // 3) Skriv «reuteri» hvor som helst på siden
+    let typed = "";
+    const KONAMI = "ArrowUp,ArrowUp,ArrowDown,ArrowDown,ArrowLeft,ArrowRight,ArrowLeft,ArrowRight,b,a";
+    let keys = [];
+    document.addEventListener("keydown", (e) => {
+      if (e.target.closest("input, textarea, select")) return;
+      typed = (typed + (e.key.length === 1 ? e.key.toLowerCase() : "")).slice(-7);
+      if (typed === "reuteri") { typed = ""; play("hop", 900); toast("Hei, venn! 👋 Du kjenner meg visst."); }
+      // 4) Konami-koden: en parade av små venner
+      keys = keys.concat(e.key).slice(-10);
+      if (keys.join(",") === KONAMI) {
+        keys = [];
+        toast("Paradetid! 🎉");
+        if (!calm) for (let i = 0; i < 12; i++) setTimeout(() => {
+          const m = mark.cloneNode(true);
+          m.classList.add("friend-parade");
+          m.style.bottom = (8 + Math.random() * 40).toFixed(0) + "px";
+          document.body.appendChild(m);
+          setTimeout(() => m.remove(), 6000);
+        }, i * 280);
+      }
+    });
+
+    // 5) Hilsen til de nysgjerrige i utviklerverktøyet
+    console.log("%c🦠 Hei! Du fant en av Små Venner.", "font-size:14px;color:#3f6b52;font-weight:bold");
+    console.log("Hint: klikk på meg fem ganger, skriv «reuteri», eller prøv ↑↑↓↓←→←→BA.");
+  }
+
   // ---------- Start ----------
   renderProducts();
   setupOrderForm();
@@ -310,6 +386,7 @@
   renderStudies("reuteri");
   renderVideos("reuteri");
   setupContact();
+  setupFriend();
   window.addEventListener("hashchange", route);
   route();
 })();
