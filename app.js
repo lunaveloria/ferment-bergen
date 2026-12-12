@@ -392,9 +392,8 @@
           tooth: { f: [20, 17], d: `<path d="M10 9c3-3 7-2 10 0c3-2 7-3 10 0c3 3 2 9 0 13c-1 4-1 10-4 12c-2 1-3-2-3-5c0-2-1-4-3-4s-3 2-3 4c0 3-1 6-3 5c-3-2-3-8-4-12c-2-4-3-10 0-13z" fill="#ffffff" stroke="#9fb0b8" ${OUT}/>` },
           lungs: { f: [20, 26], d: `<path d="M20 4v11M20 12l-3 3M20 12l3 3" stroke="#c4606f" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M18 14c-6-2-12 4-12 13c0 6 3 9 7 8c4 0 5-3 5-8z" fill="#f4a3ae" stroke="#c4606f" ${OUT}/><path d="M22 14c6-2 12 4 12 13c0 6-3 9-7 8c-4 0-5-3-5-8z" fill="#f4a3ae" stroke="#c4606f" ${OUT}/>` },
           heart: { f: [20, 18], d: `<path d="M20 35C9 27 4 21 4 14c0-5 4-9 8.5-9c3.3 0 5.6 1.8 7.5 4.5C21.9 6.8 24.2 5 27.5 5C32 5 36 9 36 14c0 7-5 13-16 21z" fill="#f06a7c" stroke="#c23a4d" ${OUT}/>` },
-          muscle: { f: [23, 22], d: `<path d="M5 33c0-9 3-15 8-18c-1.5-4 .5-9 5-9c3.5 0 5 3 3.5 6.5C27 10 34 13.5 35 21c.8 6.5-3.5 12-10 12z" fill="#f3bb93" stroke="#c98257" ${OUT}/><path d="M17 15q3 2 7 1" stroke="#c98257" stroke-width="1.3" fill="none" stroke-linecap="round"/>` },
+          kidney: { f: [13, 20], d: `<path d="M17 4C9 4 4 11 4 20s5 16 13 16c6 0 9-5 8-10c-1-3.5-5-4.5-5-6s4-2.5 5-6c1-5-2-10-8-10z" fill="#e8958a" stroke="#b55a50" ${OUT}/><path d="M23 18q4 1 8-2M23 22q4-1 8 2" stroke="#b55a50" stroke-width="1.6" fill="none" stroke-linecap="round"/>` },
           gut: { f: [20, 20], d: `<path d="M9 12h22a4 4 0 0 1 0 8H11a4 4 0 0 0 0 8h20" stroke="#c98468" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M9 12h22a4 4 0 0 1 0 8H11a4 4 0 0 0 0 8h20" stroke="#f5c2ab" stroke-width="6" fill="none" stroke-linecap="round"/>` },
-          bone: { f: [20, 20], d: `<path d="M10.5 15a4.5 4.5 0 1 1 4.5-4.5l10 10a4.5 4.5 0 1 1 4.5 4.5a4.5 4.5 0 1 1-4.5 4.5l-10-10a4.5 4.5 0 1 1-4.5-4.5z" fill="#fbf5e6" stroke="#b5a37f" ${OUT}/>` },
         };
         const FACE = `<g class="face-n"><circle cx="-4" cy="0" r="1.6" fill="#1f2a24"/><circle cx="4" cy="0" r="1.6" fill="#1f2a24"/><path d="M-2 3.2q2 1.4 4 0" stroke="#1f2a24" stroke-width="1.3" fill="none" stroke-linecap="round"/></g>` +
           `<g class="face-h"><path d="M-5.6 .8q1.6-2.6 3.2 0M2.4 .8q1.6-2.6 3.2 0" stroke="#1f2a24" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M-2.8 2.6h5.6q0 3.8-2.8 3.8t-2.8-3.8z" fill="#1f2a24"/><path d="M-1.6 5.4q1.6-1.2 3.2 0q-.6 1-1.6 1t-1.6-1z" fill="#ef7f97"/><circle cx="-6.8" cy="3.2" r="1.5" fill="#ef7f97" opacity=".75"/><circle cx="6.8" cy="3.2" r="1.5" fill="#ef7f97" opacity=".75"/></g>`;
@@ -410,13 +409,11 @@
           { k: "tooth", x: 0, y: -1.4 },
           { k: "lungs", x: -0.62, y: -0.72 },
           { k: "heart", x: 0.62, y: -0.72 },
-          { k: "muscle", x: -1.2, y: -0.25, flip: true },
-          { k: "muscle", x: 1.2, y: -0.25 },
+          { k: "kidney", x: -1.05, y: 0.2 },
+          { k: "kidney", x: 1.05, y: 0.2, flip: true },
           { k: "gut", x: 0, y: 0.82 },
-          { k: "bone", x: -0.82, y: 1.05 },
-          { k: "bone", x: 0.82, y: 1.05, flip: true },
         ];
-        const R = Math.min(105, (innerWidth / 2 - 30) / 1.2, (innerHeight - 170) / 1.95);
+        const R = Math.min(105, (innerWidth / 2 - 30) / 1.1, (innerHeight - 170) / 1.95);
         ORGANS.forEach((org, i) => {
           const x = cx + org.x * R, y = cy + org.y * R;
           const o = document.createElement("span");
