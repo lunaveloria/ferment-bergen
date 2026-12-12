@@ -128,7 +128,7 @@
       totalEl.innerHTML = rows.join("") +
         `<div class="r-pant">` +
         `<div class="r-row r-pantrow"><span>+ Pant<small>${count} × ${CFG.DEPOSIT} kr</small></span><span>${kr(pant)}</span></div>` +
-        `<p class="r-back">↩ Disse ${kr(pant)} får du tilbake når du leverer glassene etter bruk</p>` +
+        `<p class="r-back">↩ ${kr(pant)} får du tilbake når du leverer glassene etter bruk</p>` +
         `<div class="r-row r-withpant"><span>Totalt med pant</span><span>${kr(total + pant + fee)}</span></div>` +
         `</div>`;
     }
