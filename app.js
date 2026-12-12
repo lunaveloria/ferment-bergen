@@ -385,26 +385,46 @@
         const t = tummy.getBoundingClientRect();
         const cx = t.left + t.width / 2, cy = t.top + t.height / 2;
         // Plassering i forhold til magen, omtrent som i et menneske (sett forfra)
+        // Egne tegnede organer med ansikt (viewBox 0 0 40 40). f = hvor ansiktet sitter.
+        const OUT = 'stroke-width="1.6" stroke-linejoin="round"';
+        const SHAPES = {
+          brain: { f: [20, 23], d: `<path d="M8 22c-4-1-5-7-1-9c0-5 6-7 9-5c2-4 9-4 11 0c4-2 9 1 8 6c4 2 3 8-1 9c0 4-5 6-8 4c-3 3-9 3-11 0c-4 1-8-1-7-5z" fill="#f6b3c4" stroke="#c96f86" ${OUT}/><path d="M20 8.5v5M12.5 13q3 1.5 2.5 4.5M27.5 13q-3 1.5-2.5 4.5" stroke="#c96f86" stroke-width="1.3" fill="none" stroke-linecap="round"/>` },
+          tooth: { f: [20, 17], d: `<path d="M10 9c3-3 7-2 10 0c3-2 7-3 10 0c3 3 2 9 0 13c-1 4-1 10-4 12c-2 1-3-2-3-5c0-2-1-4-3-4s-3 2-3 4c0 3-1 6-3 5c-3-2-3-8-4-12c-2-4-3-10 0-13z" fill="#ffffff" stroke="#9fb0b8" ${OUT}/>` },
+          lungs: { f: [20, 26], d: `<path d="M20 4v11M20 12l-3 3M20 12l3 3" stroke="#c4606f" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M18 14c-6-2-12 4-12 13c0 6 3 9 7 8c4 0 5-3 5-8z" fill="#f4a3ae" stroke="#c4606f" ${OUT}/><path d="M22 14c6-2 12 4 12 13c0 6-3 9-7 8c-4 0-5-3-5-8z" fill="#f4a3ae" stroke="#c4606f" ${OUT}/>` },
+          heart: { f: [20, 18], d: `<path d="M20 35C9 27 4 21 4 14c0-5 4-9 8.5-9c3.3 0 5.6 1.8 7.5 4.5C21.9 6.8 24.2 5 27.5 5C32 5 36 9 36 14c0 7-5 13-16 21z" fill="#f06a7c" stroke="#c23a4d" ${OUT}/>` },
+          muscle: { f: [23, 22], d: `<path d="M5 33c0-9 3-15 8-18c-1.5-4 .5-9 5-9c3.5 0 5 3 3.5 6.5C27 10 34 13.5 35 21c.8 6.5-3.5 12-10 12z" fill="#f3bb93" stroke="#c98257" ${OUT}/><path d="M17 15q3 2 7 1" stroke="#c98257" stroke-width="1.3" fill="none" stroke-linecap="round"/>` },
+          gut: { f: [20, 20], d: `<path d="M9 12h22a4 4 0 0 1 0 8H11a4 4 0 0 0 0 8h20" stroke="#c98468" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M9 12h22a4 4 0 0 1 0 8H11a4 4 0 0 0 0 8h20" stroke="#f5c2ab" stroke-width="6" fill="none" stroke-linecap="round"/>` },
+          bone: { f: [20, 20], d: `<path d="M10.5 15a4.5 4.5 0 1 1 4.5-4.5l10 10a4.5 4.5 0 1 1 4.5 4.5a4.5 4.5 0 1 1-4.5 4.5l-10-10a4.5 4.5 0 1 1-4.5-4.5z" fill="#fbf5e6" stroke="#b5a37f" ${OUT}/>` },
+        };
+        const FACE = `<g class="face-n"><circle cx="-4" cy="0" r="1.6" fill="#1f2a24"/><circle cx="4" cy="0" r="1.6" fill="#1f2a24"/><path d="M-2 3.2q2 1.4 4 0" stroke="#1f2a24" stroke-width="1.3" fill="none" stroke-linecap="round"/></g>` +
+          `<g class="face-h"><path d="M-5.6 .8q1.6-2.6 3.2 0M2.4 .8q1.6-2.6 3.2 0" stroke="#1f2a24" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M-2.8 2.6h5.6q0 3.8-2.8 3.8t-2.8-3.8z" fill="#1f2a24"/><path d="M-1.6 5.4q1.6-1.2 3.2 0q-.6 1-1.6 1t-1.6-1z" fill="#ef7f97"/><circle cx="-6.8" cy="3.2" r="1.5" fill="#ef7f97" opacity=".75"/><circle cx="6.8" cy="3.2" r="1.5" fill="#ef7f97" opacity=".75"/></g>`;
+        const organSvg = (k, flip) => {
+          const s = SHAPES[k];
+          const body = flip ? `<g transform="translate(40 0) scale(-1 1)">${s.d}</g>` : s.d;
+          const fx = flip ? 40 - s.f[0] : s.f[0];
+          return `<svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">${body}<g transform="translate(${fx} ${s.f[1]})">${FACE}</g></svg>`;
+        };
+        // Plassering i forhold til magen, omtrent som i et menneske (sett forfra)
         const ORGANS = [
-          { e: "🧠", x: 0, y: -2.1 },
-          { e: "👀", x: 0, y: -1.65 },
-          { e: "🦷", x: 0, y: -1.2 },
-          { e: "🫁", x: -0.6, y: -0.6 },
-          { e: "🫀", x: 0.6, y: -0.6 },
-          { e: "💪", x: -1.15, y: -0.2, flip: true },
-          { e: "💪", x: 1.15, y: -0.2 },
-          { e: "🦴", x: -0.45, y: 1 },
-          { e: "🦵", x: 0.45, y: 1 },
+          { k: "brain", x: 0, y: -1.95 },
+          { k: "tooth", x: 0, y: -1.4 },
+          { k: "lungs", x: -0.62, y: -0.72 },
+          { k: "heart", x: 0.62, y: -0.72 },
+          { k: "muscle", x: -1.2, y: -0.25, flip: true },
+          { k: "muscle", x: 1.2, y: -0.25 },
+          { k: "gut", x: 0, y: 0.82 },
+          { k: "bone", x: -0.82, y: 1.05 },
+          { k: "bone", x: 0.82, y: 1.05, flip: true },
         ];
-        const R = Math.min(105, (innerWidth / 2 - 30) / 1.15, (innerHeight - 160) / 2.1);
+        const R = Math.min(105, (innerWidth / 2 - 30) / 1.2, (innerHeight - 170) / 1.95);
         ORGANS.forEach((org, i) => {
           const x = cx + org.x * R, y = cy + org.y * R;
           const o = document.createElement("span");
-          o.className = "friend-organ" + (org.flip ? " flip" : "");
-          o.innerHTML = `<span class="e">${org.e}</span><svg class="smile" viewBox="0 0 20 12" aria-hidden="true"><path d="M3 5q2.5-3.5 5 0M12 5q2.5-3.5 5 0" stroke="#1f2a24" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M7 7.5q3 3.5 6 0" stroke="#1f2a24" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>`;
+          o.className = "friend-organ";
+          o.innerHTML = organSvg(org.k, org.flip);
           let got = 0;
-          o.style.left = x - 16 + "px";
-          o.style.top = y - 16 + "px";
+          o.style.left = x - 20 + "px";
+          o.style.top = y - 20 + "px";
           o.style.animationDelay = i * 60 + "ms";
           document.body.appendChild(o);
           setTimeout(() => o.classList.add("out"), 3900);
@@ -458,10 +478,31 @@
         };
       }
 
+      // Glade ansiktsuttrykk som dukker opp innimellom, litt tilfeldig
+      function cheer(m) {
+        const g = m.querySelector("g");
+        const mouth = g.querySelector(":scope > path");
+        if (!g || !mouth) return;
+        mouth.classList.add("mouth");
+        const heartEye = (x, y) => `<path d="M${x} ${y + 2}l-2.3-2.3a1.35 1.35 0 0 1 2.3-1.7a1.35 1.35 0 0 1 2.3 1.7z" fill="#e0283c"/>`;
+        g.insertAdjacentHTML("beforeend",
+          `<g class="xp xp-0"><path d="M12.6 14.8q2.4-3.2 4.8 0M22.6 14.8q2.4-3.2 4.8 0" stroke="#1f2a24" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M16.8 16.6h6.4q0 4-3.2 4t-3.2-4z" fill="#1f2a24"/><path d="M18.4 19.4q1.6-1.2 3.2 0q-.6 1.1-1.6 1.1t-1.6-1.1z" fill="#ef7f97"/></g>` +
+          `<g class="xp xp-1"><path d="M12.6 14.8q2.4-3.2 4.8 0" stroke="#1f2a24" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="25" cy="14" r="2.3" fill="#1f2a24"/><circle cx="25.8" cy="13.2" r=".8" fill="#fff"/><path d="M16.6 16.8q3.4 3.6 6.8 0" stroke="#1f2a24" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>` +
+          `<g class="xp xp-2">${heartEye(15, 13)}${heartEye(25, 13)}<path d="M16.8 16.6h6.4q0 4-3.2 4t-3.2-4z" fill="#1f2a24"/></g>`);
+        const show = () => {
+          if (!m.isConnected) return;
+          m.dataset.xp = String(Math.floor(Math.random() * 3));
+          setTimeout(() => { delete m.dataset.xp; }, 700 + Math.random() * 500);
+          setTimeout(show, 1300 + Math.random() * 1600);
+        };
+        setTimeout(show, 300 + Math.random() * 1500);
+      }
+
       for (let i = 0; i < 12; i++) setTimeout(() => {
         const m = mark.cloneNode(true);
         m.setAttribute("class", "friend-parade");
         m.style.bottom = (8 + Math.random() * 40).toFixed(0) + "px";
+        if (Math.random() < 0.7) cheer(m);
         document.body.appendChild(m);
         const beat = setInterval(() => heart(m), 700 + Math.random() * 500);
         setTimeout(() => { clearInterval(beat); m.remove(); }, 6000);
