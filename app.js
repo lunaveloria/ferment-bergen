@@ -393,6 +393,8 @@
           lungs: { f: [20, 26], d: `<path d="M20 4v11M20 12l-3 3M20 12l3 3" stroke="#c4606f" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M18 14c-6-2-12 4-12 13c0 6 3 9 7 8c4 0 5-3 5-8z" fill="#f4a3ae" stroke="#c4606f" ${OUT}/><path d="M22 14c6-2 12 4 12 13c0 6-3 9-7 8c-4 0-5-3-5-8z" fill="#f4a3ae" stroke="#c4606f" ${OUT}/>` },
           heart: { f: [20, 18], d: `<path d="M20 35C9 27 4 21 4 14c0-5 4-9 8.5-9c3.3 0 5.6 1.8 7.5 4.5C21.9 6.8 24.2 5 27.5 5C32 5 36 9 36 14c0 7-5 13-16 21z" fill="#f06a7c" stroke="#c23a4d" ${OUT}/>` },
           kidney: { f: [13, 20], d: `<path d="M17 4C9 4 4 11 4 20s5 16 13 16c6 0 9-5 8-10c-1-3.5-5-4.5-5-6s4-2.5 5-6c1-5-2-10-8-10z" fill="#e8958a" stroke="#b55a50" ${OUT}/><path d="M23 18q4 1 8-2M23 22q4-1 8 2" stroke="#b55a50" stroke-width="1.6" fill="none" stroke-linecap="round"/>` },
+          liver: { f: [17, 16], d: `<path d="M4 16c0-6 6-9 14-9c8 0 18 1 18 7c0 6-8 14-17 17c-6 2-15-3-15-15z" fill="#de9480" stroke="#a2503f" ${OUT}/>` },
+          bladder: { f: [20, 20], d: `<path d="M20 6c8 0 13 7 13 15c0 7-5 12-10 13v2.5h-6V34c-5-1-10-6-10-13c0-8 5-15 13-15z" fill="#f7df92" stroke="#c9a443" ${OUT}/>` },
           gut: { f: [20, 20], d: `<path d="M9 12h22a4 4 0 0 1 0 8H11a4 4 0 0 0 0 8h20" stroke="#c98468" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M9 12h22a4 4 0 0 1 0 8H11a4 4 0 0 0 0 8h20" stroke="#f5c2ab" stroke-width="6" fill="none" stroke-linecap="round"/>` },
         };
         const FACE = `<g class="face-n"><circle cx="-4" cy="0" r="1.6" fill="#1f2a24"/><circle cx="4" cy="0" r="1.6" fill="#1f2a24"/><path d="M-2 3.2q2 1.4 4 0" stroke="#1f2a24" stroke-width="1.3" fill="none" stroke-linecap="round"/></g>` +
@@ -411,7 +413,9 @@
           { k: "heart", x: 0.62, y: -0.72 },
           { k: "kidney", x: -1.05, y: 0.2 },
           { k: "kidney", x: 1.05, y: 0.2, flip: true },
+          { k: "liver", x: -0.62, y: -0.1 },
           { k: "gut", x: 0, y: 0.82 },
+          { k: "bladder", x: 0.5, y: 1.0 },
         ];
         const R = Math.min(105, (innerWidth / 2 - 30) / 1.1, (innerHeight - 170) / 1.95);
         ORGANS.forEach((org, i) => {
