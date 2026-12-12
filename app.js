@@ -130,7 +130,8 @@
         `<div class="r-row r-pantrow"><span>+ Pant<small>${count} × ${CFG.DEPOSIT} kr</small></span><span>${kr(pant)}</span></div>` +
         `<p class="r-back">↩ ${kr(pant)} får du tilbake når du leverer glassene etter bruk</p>` +
         `<div class="r-row r-withpant"><span>Totalt med pant</span><span>${kr(total + pant + fee)}</span></div>` +
-        `</div>`;
+        `</div>` +
+        (count === 1 ? `<p class="r-tip">🥄 Spiser du smaksprøven hjemme hos meg får du den gratis.</p>` : "");
     }
     form.addEventListener("click", (e) => {
       const b = e.target.closest(".qty-btn");
