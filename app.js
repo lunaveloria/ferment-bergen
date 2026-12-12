@@ -462,6 +462,37 @@
     console.log("Hint: klikk på meg fem ganger, hold meg inne, skriv «reuteri», se etter meg nederst på siden, eller prøv ↑↑↓↓←→←→BA.");
   }
 
+  // ---------- Forstørr bilde (lightbox) ----------
+  function setupZoom() {
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest(".zoom-link");
+      if (!link || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      const img = link.querySelector("img");
+      const box = document.createElement("div");
+      box.className = "lightbox";
+      box.setAttribute("role", "dialog");
+      box.setAttribute("aria-modal", "true");
+      box.setAttribute("aria-label", "Forstørret bilde");
+      box.innerHTML = `<button type="button" class="lightbox-close" aria-label="Lukk">✕</button><img alt="">`;
+      const big = box.querySelector("img");
+      big.src = link.href;
+      big.alt = img ? img.alt : "";
+      document.body.appendChild(box);
+      document.body.classList.add("no-scroll");
+      const close = () => {
+        box.remove();
+        document.body.classList.remove("no-scroll");
+        document.removeEventListener("keydown", onKey);
+        link.focus();
+      };
+      const onKey = (ev) => { if (ev.key === "Escape") close(); };
+      document.addEventListener("keydown", onKey);
+      box.addEventListener("click", close);
+      box.querySelector(".lightbox-close").focus();
+    });
+  }
+
   // ---------- Start ----------
   renderProducts();
   setupOrderForm();
@@ -472,6 +503,7 @@
   renderVideos("reuteri", "sideEffectVideos", "#side-effect-videos");
   setupContact();
   setupFriend();
+  setupZoom();
   window.addEventListener("hashchange", route);
   route();
 })();
