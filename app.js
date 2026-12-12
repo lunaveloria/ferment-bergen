@@ -352,7 +352,7 @@
     function parade() {
       if (parading) return;
       parading = true;
-      setTimeout(() => (parading = false), 11500);
+      setTimeout(() => (parading = false), 12500);
       if (calm) return;
       // En glad magesekk som tar imot hjertene
       const tummy = document.createElement("div");
@@ -379,25 +379,36 @@
       setTimeout(() => tummy.classList.add("out"), 10600);
       setTimeout(() => tummy.remove(), 11200);
 
-      // Finalen: organer dukker opp i ring rundt magen, og magen sender hjerter til alle
+      // Finalen: organer dukker opp der de hører hjemme i kroppen, og magen sender hjerter til alle
       setTimeout(() => {
         if (!tummy.isConnected) return;
         const t = tummy.getBoundingClientRect();
         const cx = t.left + t.width / 2, cy = t.top + t.height / 2;
-        const ORGANS = ["🧠", "🫀", "🫁", "👀", "🦴", "💪", "🦷"];
-        const R = Math.min(115, innerWidth / 2 - 30);
-        ORGANS.forEach((emoji, i) => {
-          const ang = -Math.PI / 2 + (i / ORGANS.length) * Math.PI * 2;
-          const x = cx + Math.cos(ang) * R, y = cy + Math.sin(ang) * R;
+        // Plassering i forhold til magen, omtrent som i et menneske (sett forfra)
+        const ORGANS = [
+          { e: "🧠", x: 0, y: -1.4 },
+          { e: "👀", x: 0, y: -1.1 },
+          { e: "🦷", x: 0, y: -0.8 },
+          { e: "🫁", x: -0.55, y: -0.5 },
+          { e: "🫀", x: 0.55, y: -0.5 },
+          { e: "💪", x: -1.05, y: -0.1, flip: true },
+          { e: "💪", x: 1.05, y: -0.1 },
+          { e: "🦴", x: -0.4, y: 0.95 },
+          { e: "🦵", x: 0.4, y: 0.95 },
+        ];
+        const R = Math.min(115, innerWidth / 2 - 40, (innerHeight - 60) / 2.6);
+        ORGANS.forEach((org, i) => {
+          const x = cx + org.x * R, y = cy + org.y * R;
           const o = document.createElement("span");
-          o.className = "friend-organ";
-          o.textContent = emoji;
+          o.className = "friend-organ" + (org.flip ? " flip" : "");
+          o.innerHTML = `<span class="e">${org.e}</span><svg class="smile" viewBox="0 0 20 12" aria-hidden="true"><path d="M3 5q2.5-3.5 5 0M12 5q2.5-3.5 5 0" stroke="#1f2a24" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M7 7.5q3 3.5 6 0" stroke="#1f2a24" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>`;
+          let got = 0;
           o.style.left = x - 16 + "px";
           o.style.top = y - 16 + "px";
           o.style.animationDelay = i * 60 + "ms";
           document.body.appendChild(o);
-          setTimeout(() => o.classList.add("out"), 2900);
-          setTimeout(() => o.remove(), 3500);
+          setTimeout(() => o.classList.add("out"), 3900);
+          setTimeout(() => o.remove(), 4500);
           for (let k = 0; k < 3; k++) setTimeout(() => {
             const h = document.createElement("span");
             h.className = "friend-heart";
@@ -414,6 +425,7 @@
             a.onfinish = () => {
               h.remove();
               o.classList.remove("bump"); void o.offsetWidth; o.classList.add("bump");
+              if (++got === 3) o.classList.add("happy");
             };
           }, 400 + k * 450 + i * 70);
         });
