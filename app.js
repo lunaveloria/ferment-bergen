@@ -369,7 +369,7 @@
       setTimeout(() => (hopping = false), 950);
     }
     // a) Klikk på det latinske navnet øverst
-    $(".eyebrow").forEach((el) => {
+    document.querySelectorAll(".eyebrow").forEach((el) => {
       el.classList.add("friend-trigger");
       el.addEventListener("click", hop);
     });
