@@ -323,7 +323,7 @@
     }
     function mini(x, y) {
       const m = mark.cloneNode(true);
-      m.classList.add("friend-mini");
+      m.setAttribute("class", "friend-mini");
       m.style.left = x + "px"; m.style.top = y + "px";
       m.style.setProperty("--dx", (Math.random() * 240 - 120).toFixed(0) + "px");
       m.style.setProperty("--dy", (Math.random() * 160 + 40).toFixed(0) + "px");
@@ -366,7 +366,7 @@
         toast("Paradetid! 🎉");
         if (!calm) for (let i = 0; i < 12; i++) setTimeout(() => {
           const m = mark.cloneNode(true);
-          m.classList.add("friend-parade");
+          m.setAttribute("class", "friend-parade");
           m.style.bottom = (8 + Math.random() * 40).toFixed(0) + "px";
           document.body.appendChild(m);
           setTimeout(() => m.remove(), 6000);
