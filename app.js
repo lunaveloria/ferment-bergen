@@ -127,6 +127,7 @@
       if (e.target.name === "delivery") {
         const isDelivery = form.delivery.value === "delivery";
         deliveryFields.hidden = !isDelivery;
+        $(".pickup-note", form).hidden = isDelivery;
         form.address.required = isDelivery;
         form.postcode.required = isDelivery;
       }
@@ -212,6 +213,7 @@
       form.reset();
       // Back to the default "pick up": hide and un-require the address fields
       $(".delivery-fields", form)?.setAttribute("hidden", "");
+      $(".pickup-note", form)?.removeAttribute("hidden");
       if (form.address) form.address.required = false;
       if (form.postcode) form.postcode.required = false;
       setStatus(status, "ok", okMsg);
