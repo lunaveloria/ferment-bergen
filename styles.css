@@ -319,3 +319,6 @@ body.no-scroll { overflow: hidden; }
 .pickup-note[hidden] { display: none; }
 .queue-note { margin: 0 0 16px; }
 .submit-note { margin: 16px 0 14px; }
+
+/* Hero: kort tittel, bakterien på egen linje */
+.species-hero h1 .h1-sub { display: block; font-size: 0.5em; line-height: 1.2; margin-top: 0.2em; color: var(--accent, #3f6b52); }
