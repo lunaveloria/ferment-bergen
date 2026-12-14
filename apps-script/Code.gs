@@ -15,8 +15,8 @@ const BRAND = "Små Venner";
 const POSTCODE_MIN = 5003;        // keep in sync with config.js
 const POSTCODE_MAX = 5299;
 const PRODUCTS = {                // keep ids in sync with config.js
-  "glass-180": "L. reuteri yoghurt",
-  "glass-180-flote": "L. reuteri yoghurt m/fløte",
+  "glass-180": "Syrnet melk med L. reuteri",
+  "glass-180-flote": "Syrnet melk med L. reuteri m/fløte",
 };
 // Prices in NOK, keep in sync with config.js. PRICES apply from BULK_MIN glasses.
 const PRICES = { "glass-180": 99, "glass-180-flote": 119 };
@@ -140,7 +140,7 @@ function handleOrder_(d) {
     const customerBody =
       `Hei ${name},\n` +
       `Takk for bestillingen.\n\n` +
-      `Jeg venter på flere glass og en ny yoghurtmaskin.\n` +
+      `Jeg venter på flere glass og en ny maskin.\n` +
       `Du står nå i kø og jeg tar kontakt for betaling så snart utstyret er på plass.\n\n` +
       `---\n` +
       (d.message ? `Melding: ${clean_(d.message, 600)}\n` : "") +

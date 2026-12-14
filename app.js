@@ -3,7 +3,7 @@
 
   const CFG = window.SITE_CONFIG || {};
   const CONTENT = window.SITE_CONTENT || {};
-  const DEFAULT_ROUTE = "reuteri/yoghurt";
+  const DEFAULT_ROUTE = "reuteri/melk";
 
   // ---------- Small helpers ----------
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -14,17 +14,17 @@
   // ---------- Tabs (routing via #species/page) ----------
   function route() {
     let [species, page, anchor] = (location.hash.slice(1) || DEFAULT_ROUTE).split("/");
-    // In-page anchors like #order or #reviews belong to the yoghurt page
+    // In-page anchors like #order or #reviews belong to the main (melk) page
     if (["order", "reviews"].includes(species)) {
       const anchor = species;
-      species = "reuteri"; page = "yoghurt";
+      species = "reuteri"; page = "melk";
       showPage(species, page);
       document.getElementById(anchor)?.scrollIntoView();
       return;
     }
     const section = $(`[data-species="${species}"]`);
     if (!section) { location.hash = DEFAULT_ROUTE; return; }
-    if (!$(`[data-page="${page}"]`, section)) page = "yoghurt";
+    if (!$(`[data-page="${page}"]`, section)) page = "melk";
     showPage(species, page);
     const target = anchor && document.getElementById(anchor);
     if (target) target.scrollIntoView({ behavior: "smooth" });
@@ -81,7 +81,7 @@
           <span class="pkg-price">${k.price}</span>
         </label>`).join("") +
       `</fieldset>` +
-      `<fieldset class="pkg-choice pkg-type"><legend>Velg yoghurt</legend>` +
+      `<fieldset class="pkg-choice pkg-type"><legend>Velg type</legend>` +
       products.map((p, i) => `
         <label class="pkg">
           <input type="radio" name="variant" value="${esc(p.id)}"${i === 0 ? " checked" : ""}>
